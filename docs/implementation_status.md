@@ -284,18 +284,14 @@ line), and `docs/requirements/core_requirements.md` REQ-5 still names the
 removed root `agent.sh`.
 
 Priority 1 - Testing tooling availability:
-- Decide the pre-provisioning scope for the testing skills' tooling (e.g.,
-  Playwright reusing the baked system Chromium for component/e2e tests;
-  per-project packages stay with `$code-dependency-management`)
-- Bake/pre-stage the chosen tooling in `.agent/Dockerfile.aider`; record
-  the pins in `docs/tech_stack.md`; extend the audit suites
-- Rationale: directly implements the new requirement; Node.js and Chromium
-  are already in the image, so no new base image is needed
+
+- Decide the pre-provisioning scope for the testing skills' tooling (e.g., Playwright reusing the baked system Chromium for component/e2e tests; per-project packages stay with `$code-dependency-management`)
+- Bake/pre-stage the chosen tooling in `.agent/Dockerfile.aider`; record the pins in `docs/tech_stack.md`; extend the audit suites
+- Rationale: directly implements the new requirement; Node.js and Chromium are already in the image, so no new base image is needed
 
 Priority 2 - Documentation drift sweep:
-- Update `docs/tech_stack.md` module-path references to
-  `.agent/launcher.py`; align REQ-5's wording in
-  `docs/requirements/core_requirements.md` with `./.agent/start.sh`
+
+- Update `docs/tech_stack.md` module-path references to `.agent/launcher.py`; align REQ-5's wording in `docs/requirements/core_requirements.md` with `./.agent/start.sh`
 - Rationale: small and independent; keeps recorded pins truthful
 
 Next workflow step: `$planning-sprint-story`
