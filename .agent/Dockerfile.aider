@@ -182,6 +182,35 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # (fail-closed): a base-image change here must be reviewed, not skipped.
 RUN mv /venv/bin/httpx /venv/bin/py-httpx
 
+# ---- Layer D5: Playwright testing toolchain (npm) ---------------------------
+# Shared browser-testing runner for the $testing-component-test /
+# $testing-e2e-test workflows, pre-provisioned per the recorded scope
+# decision (docs/tech_stack.md, "Testing Tooling Pre-Provisioning
+# Decision"). Reuses the already-baked Node.js 22.x (Layer C) and the
+# system Chromium (Layer A, /usr/bin/chromium) — no new base image, no
+# bundled-browser download. The skip flag is scoped to this install step
+# (inline, not ENV) so runtime behavior is unchanged; test launches target
+# the system Chromium via Playwright's executablePath launch option.
+# Exact-pinned (no caret), mirroring Layer D's mermaid-cli pattern. To
+# upgrade: bump the pin and re-record it in docs/tech_stack.md.
+RUN --mount=type=cache,target=/root/.npm \
+    PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 \
+    npm install -g --no-audit --no-fund \
+        @playwright/test@1.65.1
+
+# ---- Layer D6: de-shadow playwright (venv console-script rename) ------------
+# The base image's aider venv ships /venv/bin/playwright — the Python
+# playwright CLI from aider's dependency tree (verified 2026-11-19: it
+# reported Version 1.58.0 and `which -a playwright` listed no other entry).
+# /venv/bin precedes /usr/bin on PATH (npm's global prefix is /usr, so the
+# Layer D5 CLI lands in /usr/bin), so the venv CLI would shadow the pinned
+# npm 1.65.1 CLI exactly as the venv httpx CLI shadowed the pd binary
+# (Layer D4). Renaming to py-playwright lets the npm CLI resolve while
+# keeping the Python CLI reachable; aider only imports the playwright
+# library, never its CLI. A missing script fails the build deliberately
+# (fail-closed): a base-image change here must be reviewed, not skipped.
+RUN mv /venv/bin/playwright /venv/bin/py-playwright
+
 # ---- Layer F: pentest toolkit (apt) -----------------------------------------
 # Tools for the $code-pentest workflow (.agent/workflows/code/pentest/;
 # methodology vendored from Strix — see .agent/specs/pentest/). nmap stays
