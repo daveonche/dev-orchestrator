@@ -246,11 +246,13 @@ applies, the step is not complete until its durable record is written:
    a later reply, is a violation; the step is not complete until the command
    has run and its output is confirmed. Before amending, verify the target
    commit is HEAD and unpushed (no `origin/` decoration in
-   `git --no-pager log -1 --format='%h %d %s'`); if it is pushed, write the
-   body into the next new commit instead. If the step closes with no commit,
-   announce the pending record at the step boundary and write it into the
-   next commit's body; do not drop the evidence from context until it is
-   written.
+   `git --no-pager log -1 --format='%h %d %s'`). The record never waits
+   unwritten in context, where `/clear` would destroy it: when the body
+   cannot go into the step's own closing commit — the step closed with no
+   commit, or the closing commit is already pushed — write the record
+   immediately at the step boundary as an empty commit
+   (`git commit --allow-empty` with the record as its message body); never
+   defer it to the next commit's body.
 4. Self-check before moving on: quote the commit subject and state that the
    body contains the record, citing the emitted command's confirmation
    output as the evidence. A record that exists only in the transcript — or
