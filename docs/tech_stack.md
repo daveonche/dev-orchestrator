@@ -166,16 +166,9 @@ Decision (2026-11-19): the assistant image pre-provisions the shared
 browser-testing toolchain out of the box; per-project test packages stay
 with the dependency workflow.
 
-- Out of the box: Playwright, pre-provisioned in `.agent/Dockerfile.aider`
-  and reusing the already-baked Node.js 22.x (Layer C) and system Chromium
-  (Layer A) — no new base image and no bundled-browser download at first
-  use. This serves the browser-based testing skills
-  (`$testing-component-test` / `$testing-e2e-test`).
-- Per-project: project-specific test packages, plugins, and browsers are
-  detected from the consumer project's dependency definition file and
-  routed through `$code-dependency-management`; they are not baked.
-- pytest `8.3.5` (Layer D3) stays scoped to this repository's own test
-  suite; it is not advertised as consumer-project test tooling.
+- Out of the box: Playwright, pre-provisioned in `.agent/Dockerfile.aider` and reusing the already-baked Node.js 22.x (Layer C) and system Chromium (Layer A) — no new base image and no bundled-browser download at first use. This serves the browser-based testing skills (`$testing-component-test` / `$testing-e2e-test`).
+- Per-project: project-specific test packages, plugins, and browsers are detected from the consumer project's dependency definition file and routed through `$code-dependency-management`; they are not baked.
+- pytest `8.3.5` (Layer D3) stays scoped to this repository's own test suite; it is not advertised as consumer-project test tooling.
 
 Reasoning baseline: the boundary follows the established pattern — shared
 tooling that every consumer project needs is baked into the environment
