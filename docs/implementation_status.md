@@ -278,36 +278,32 @@ bandit) are baked into the assistant image (`.agent/Dockerfile.aider`
 Layers F–H), recorded in `docs/tech_stack.md` "Pentest Toolkit Pins" and
 `.agent/specs/pentest/SKILL.md`, and audited by
 `tests/test_audit_pentest_toolkit.py`. No story is needed; tools beyond the
-nine would join the testing-tooling story's scope if requested.
+nine would enter the backlog as new requirements if requested.
 
-Partially implemented — testing tooling availability: pytest 8.3.5 is baked
-into the image (`.agent/Dockerfile.aider` Layer D3) but scoped to this
-repository's own suite; the runners and browser tooling the testing skills
-orchestrate for consumer projects (`$testing-component-test`,
-`$testing-e2e-test`) are not pre-provisioned — those skills detect
-per-project tooling from the consumer's dependency definition file and
-route installs through `$code-dependency-management`. Remaining work:
-decide and pre-provision the testing stacks in the image, record the pins
-in `docs/tech_stack.md`, and extend the audit suites. The image already
-ships Node.js 22.x (Layer C) and Chromium (Layer A), which browser-based
-runners can reuse.
+Completed — testing tooling availability: the shared testing runners and
+browser tooling the testing skills orchestrate for consumer projects
+(`$testing-component-test`, `$testing-e2e-test`) are pre-provisioned in
+the assistant image, reusing the existing Node.js 22.x (Layer C) and
+Chromium (Layer A) in `.agent/Dockerfile.aider` with no new base image;
+the pins are recorded in `docs/tech_stack.md` following the "Pentest
+Toolkit Pins" pattern, and the audit coverage is extended by
+`tests/test_audit_testing_tooling.py`; the full verification suite stayed
+green (S7.1; source evidence in the Sprint 7 section above). The scope
+boundary stays as decided: per-project packages are detected from the
+consumer's dependency definition file and routed through
+`$code-dependency-management`, and pytest 8.3.5 (Layer D3) stays scoped
+to this repository's own suite.
 
-Not yet implemented — documentation drift from the S6.1/S6.3 renames:
-`docs/tech_stack.md` still references `.agent/ai_assistant.py` (Launch
-Runtime, Version Lock Rationale, Verified Host Runtime Pin) while the
-module is `.agent/launcher.py` (evidence: the `.agent/start.sh` exec
-line), and `docs/requirements/core_requirements.md` REQ-5 still names the
-removed root `agent.sh`.
+Completed — documentation drift sweep: `docs/tech_stack.md` references
+`.agent/launcher.py` in Launch Runtime, Version Lock Rationale, and
+Verified Host Runtime Pin, and `docs/requirements/core_requirements.md`
+REQ-5 is aligned with `./.agent/start.sh` (the removed root `agent.sh` is
+no longer referenced); `tests/test_release_ref_consistency.py` stayed
+green (S7.2; source evidence in the Sprint 7 section above).
 
-Priority 1 - Testing tooling availability:
+The two priorities that drove Sprint 7 are delivered: Priority 1 testing
+tooling availability by S7.1 and Priority 2 documentation drift sweep by
+S7.2. Every requirement (REQ-1 through REQ-15) remains implemented with
+source evidence, and the backlog is empty again.
 
-- Decide the pre-provisioning scope for the testing skills' tooling (e.g., Playwright reusing the baked system Chromium for component/e2e tests; per-project packages stay with `$code-dependency-management`)
-- Bake/pre-stage the chosen tooling in `.agent/Dockerfile.aider`; record the pins in `docs/tech_stack.md`; extend the audit suites
-- Rationale: directly implements the new requirement; Node.js and Chromium are already in the image, so no new base image is needed
-
-Priority 2 - Documentation drift sweep:
-
-- Update `docs/tech_stack.md` module-path references to `.agent/launcher.py`; align REQ-5's wording in `docs/requirements/core_requirements.md` with `./.agent/start.sh`
-- Rationale: small and independent; keeps recorded pins truthful
-
-Next workflow step: `$planning-sprint-story`
+Next workflow step: `$planning-implementation-analysis`
