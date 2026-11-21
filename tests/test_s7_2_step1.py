@@ -56,3 +56,9 @@ def test_verified_host_runtime_pin_names_the_shipped_launcher():
     )
     assert LAUNCHER in prose
     assert LAUNCHER in table
+
+
+def test_no_previous_module_name_remains():
+    """No occurrence of .agent/ai_assistant.py remains in docs/tech_stack.md."""
+    text = TECH_STACK.read_text(encoding="utf-8")
+    assert PREVIOUS not in text
