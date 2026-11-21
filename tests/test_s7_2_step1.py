@@ -41,3 +41,18 @@ def test_version_lock_rationale_names_the_shipped_launcher():
         TECH_STACK.read_text(encoding="utf-8"), "## Version Lock Rationale"
     )
     assert LAUNCHER in section
+
+
+def test_verified_host_runtime_pin_names_the_shipped_launcher():
+    """The Verified Host Runtime Pin prose and pin table name .agent/launcher.py."""
+    section = _section(
+        TECH_STACK.read_text(encoding="utf-8"), "### Verified Host Runtime Pin"
+    )
+    prose = "\n".join(
+        line for line in section.splitlines() if not line.startswith("|")
+    )
+    table = "\n".join(
+        line for line in section.splitlines() if line.startswith("|")
+    )
+    assert LAUNCHER in prose
+    assert LAUNCHER in table
