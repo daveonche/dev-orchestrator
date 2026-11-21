@@ -33,3 +33,11 @@ def test_launch_runtime_names_the_shipped_launcher():
         TECH_STACK.read_text(encoding="utf-8"), "### Launch Runtime"
     )
     assert LAUNCHER in section
+
+
+def test_version_lock_rationale_names_the_shipped_launcher():
+    """The Version Lock Rationale section names .agent/launcher.py."""
+    section = _section(
+        TECH_STACK.read_text(encoding="utf-8"), "## Version Lock Rationale"
+    )
+    assert LAUNCHER in section
