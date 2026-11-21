@@ -49,6 +49,8 @@ Developer Notes:
 
 ## Story S7.3: Sprint 7 Record Documentation
 
+- Status: Completed 2026-11-21
+
 As a developer, I want the Sprint 7 work recorded in the project docs, so that the sprint history and implementation status reflect the testing-tooling and documentation-drift work.
 
 Scope: backend
