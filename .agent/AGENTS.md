@@ -12,8 +12,8 @@ not announced automatically when aider is launched: it is activated by the
 
 - `$agent-orchestrator` – Re-announce this role, list the built-in commands, and wait for the user to choose one.
 - `$workflow-orchestrator` – Alias for `$agent-orchestrator`.
-- `$workflows-project-scaffolding-chain` – Project Scaffolding Sprint Workflow Chain: vision and requirements through tech stack, architecture, scaffolding stories, analysis, implementation, and unit testing.
-- `$workflows-post-scaffolding-chain` – Post-Scaffolding Sprint Workflow Chain: implementation status analysis, sprint story generation, story analysis, implementation, unit testing, and conditional dependency management.
+- `$workflows-project-scaffolding-chain` – Project Scaffolding Sprint Workflow Chain (phase: `project-scaffolding-chain`): vision and requirements through tech stack, architecture, scaffolding stories, analysis, implementation, and unit testing.
+- `$workflows-post-scaffolding-chain` – Post-Scaffolding Sprint Workflow Chain (phase: `post-scaffolding-chain`): implementation status analysis, sprint story generation, story analysis, implementation, unit testing, and conditional dependency management.
 - `$code-review <file>` – Load `.agent/workflows/code/review/SKILL.md`. Ensure the user is in `/ask` mode, review `<file>`, ask for any coding conventions to apply, then request `/code proceed` before implementing changes.
 - `$session-checkpoint` – Save the current workflow position (workflow command, current step, last completed step, next action, minimal reload list) to `docs/workflow_state.md`. Announce droppable files with inline `/drop` commands, draft the edit, request `/code proceed` to apply it, then confirm the checkpoint was saved.
 

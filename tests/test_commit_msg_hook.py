@@ -48,6 +48,9 @@ def test_hook_is_executable_with_plain_shebang():
         "chore(release): bump pinned reference to v1.0.11",
         "test(audit): add docker config sanitizer audit tests",
         "fix(tests/s1-5-step5): update command-log path",
+        # Story-ID scope: uppercase letter and dot, allowed by the
+        # widened scope charset.
+        "test(S7.1): full verification suite green",
         "feat!: drop support for python 3.11",
         "fix(agent-socket)!: replace octal arithmetic",
         "docs(workflow-state): update Last completed hashes",
@@ -76,6 +79,8 @@ def test_subject_at_the_72_char_limit_is_accepted(tmp_path):
         "updated the launcher",
         "fix missing colon",
         "wip: half-done work",
+        # Scope charset violation: space is outside the allowed set.
+        "feat(sc ope): space in scope",
         'feat: has "double quotes"',
         "feat: has `backticks`",
         "feat: " + "x" * 67,  # 73 chars: one over the cap
