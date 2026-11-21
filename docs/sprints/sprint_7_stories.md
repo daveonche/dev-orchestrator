@@ -2,6 +2,8 @@
 
 ## Story S7.1: Testing Tooling Pre-Provisioning
 
+- Status: Completed 2026-11-21
+
 As a developer, I want the testing skills' runners and browser tooling pre-provisioned in the assistant image so that consumer projects get readily available testing tooling like the pentest toolkit already does.
 
 Scope: backend
