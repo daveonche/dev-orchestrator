@@ -3,8 +3,10 @@
 Repo-state suite: runs the story's project-wide searches itself and
 asserts zero matches over tracked files. Documentation (README.md and
 docs/) is excluded — those references are S6.5's single documentation
-pass — and this suite is excluded because the keywords are the check's
-mechanism, not old-name references.
+pass — and this suite and tests/test_s7_2_step1.py are excluded because
+the keywords are the check's mechanism, not old-name references (the
+S7.2 suite's PREVIOUS constant is the mechanism of its own
+docs/tech_stack.md check).
 
 Covered here:
 - no tracked code or test file references the old repository URL
@@ -35,6 +37,7 @@ EXCLUDED_PATHS = (
     ":(exclude)docs",
     ":(exclude)README.md",
     f":(exclude){SELF}",
+    ":(exclude)tests/test_s7_2_step1.py",
 )
 
 # Intentional old-URL references: the legacy-URL migration matches the
