@@ -195,6 +195,22 @@
 - [x] Step 4. Enable the renamed repository references in the documentation (README install/copy instructions reference the `dev-orchestrator` repository URL; the architecture doc references `.agent/launcher.py`)
 - [x] Step 5. Enable confirmation that the documentation pin suites stay green (`tests/test_release_ref_consistency.py` and `tests/test_s2_1_step5.py` updated where they pin paths; the README gate-command pin in `tests/test_commit_msg_hook.py` moved to `.agent/githooks` in the same pass)
 
+## Sprint 7
+
+### Story S7.1: Testing Tooling Pre-Provisioning
+
+- [x] Step 1. Enable the pre-provisioning scope decision for the testing skills' tooling (shared runners and browser tooling baked into the assistant image; per-project packages stay detected from the consumer's dependency definition file and routed through `$code-dependency-management`)
+- [x] Step 2. Enable the pre-staged testing runners and browser tooling in the assistant image — `.agent/Dockerfile.aider` reuses the existing Node.js 22.x (Layer C) and Chromium (Layer A), with no new base image
+- [x] Step 3. Enable the recorded pins for the pre-provisioned tooling (`docs/tech_stack.md` new section following the "Pentest Toolkit Pins" pattern, with pin nature per component)
+- [x] Step 4. Enable the extended audit coverage for the pre-provisioned tooling (`tests/test_audit_testing_tooling.py` following `tests/test_audit_pentest_toolkit.py` / `tests/test_audit_dockerfile_supply_chain.py`)
+- [x] Step 5. Enable confirmation that the full verification suite stays green after the pre-provisioning change
+
+### Story S7.2: Documentation Drift Sweep (S6.1/S6.3 Renames)
+
+- [x] Step 1. Enable the corrected module-path references in the technology-stack documentation (`docs/tech_stack.md` Launch Runtime, Version Lock Rationale, and Verified Host Runtime Pin reference `.agent/launcher.py`; no `.agent/ai_assistant.py` references remain in that file)
+- [x] Step 2. Enable the aligned requirements wording (`docs/requirements/core_requirements.md` REQ-5 references `./.agent/start.sh`; the removed root `agent.sh` is no longer referenced)
+- [x] Step 3. Enable confirmation that the release-reference consistency suite stays green (`tests/test_release_ref_consistency.py`)
+
 ## Priority Order for Next Implementation Phase
 
 The Sprint 3 release-management work (REQ-15) is verified and recorded:
