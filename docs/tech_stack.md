@@ -169,7 +169,7 @@ below.
 
 | Component | Pin | Nature | Used in |
 | :--- | :--- | :--- | :--- |
-| `@playwright/test` | `1.65.2` (npm global) | exact, no caret; browser download skipped at install time only | `.agent/Dockerfile.aider` Layer D5 |
+| `@playwright/test` | `1.65.1` (npm global) | exact, no caret; browser download skipped at install time only | `.agent/Dockerfile.aider` Layer D5 |
 | Node.js | `22.x` (reused, Layer C) | major line via NodeSource apt repo — recorded in "Image-Internal Component Pins" | `.agent/Dockerfile.aider` Layer C |
 | Chromium (system) | Debian bookworm package (reused, Layer A) | distro-managed — recorded in "Image-Internal Component Pins" | `.agent/Dockerfile.aider` Layer A |
 
