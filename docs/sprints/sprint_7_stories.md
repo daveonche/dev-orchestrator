@@ -25,6 +25,8 @@ Developer Notes:
 
 ## Story S7.2: Documentation Drift Sweep (S6.1/S6.3 Renames)
 
+- Status: Completed 2026-11-21
+
 As a developer, I want the remaining pre-rename references corrected so that the recorded pins and requirements match shipped behavior.
 
 Scope: backend

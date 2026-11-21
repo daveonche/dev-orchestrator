@@ -2,9 +2,9 @@
 
 Last updated: 2026-11-21
 
-- Next: S7.2 step 3 — unit testing (context check first)
-- Command: $testing-unit-test S7.2 3
-- Last completed: S7.2 step 2: two REQ-5 alignment tests in tests/test_s7_2_step2.py passing (pytest exit 0); record in commit bc1dbc1 body.
-- Reload to resume: .agent/AGENTS.md .agent/workflows/testing/unit-test/SKILL.md docs/analysis/S7.2-story-steps.md docs/sprints/sprint_7_stories.md tests/test_release_ref_consistency.py
+- Next: S7.1 — unit testing (context check first)
+- Command: $testing-unit-test S7.1 1
+- Last completed: S7.2 step 3: full suite green after excluding tests/test_s7_2_step1.py from the S6.3 old-module-path scan; story S7.2 completed; record in commit f23ea22 body.
+- Reload to resume: .agent/AGENTS.md .agent/workflows/testing/unit-test/SKILL.md docs/sprints/sprint_7_stories.md
 
 
