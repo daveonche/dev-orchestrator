@@ -160,6 +160,46 @@ whenever a pin is suspected stale (resume anchor:
    `./.agent/start.sh` from the host; re-run the `$code-pentest`
    [STEP 3] probe and the per-tool version check.
 
+### Testing Tooling Pins
+
+Components baked into `.agent/Dockerfile.aider` for the browser-based
+testing skills (`$testing-component-test` / `$testing-e2e-test`), per the
+scope decision recorded under "Testing Tooling Pre-Provisioning Decision"
+below.
+
+| Component | Pin | Nature | Used in |
+| :--- | :--- | :--- | :--- |
+| `@playwright/test` | `1.65.1` (npm global) | exact, no caret; browser download skipped at install time only | `.agent/Dockerfile.aider` Layer D5 |
+| Node.js | `22.x` (reused, Layer C) | major line via NodeSource apt repo — recorded in "Image-Internal Component Pins" | `.agent/Dockerfile.aider` Layer C |
+| Chromium (system) | Debian bookworm package (reused, Layer A) | distro-managed — recorded in "Image-Internal Component Pins" | `.agent/Dockerfile.aider` Layer A |
+
+Notes:
+
+- `@playwright/test` is exact-pinned (no caret), mirroring the mermaid-cli
+  pattern (Layer D): a floating `^1.65.1` would auto-pull any future 1.x on
+  the next rebuild; upgrades are manual.
+- `PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1` is scoped to the Layer D5 install
+  step (inline, not ENV), so runtime behavior is unchanged; test launches
+  target the system Chromium (`/usr/bin/chromium`) via Playwright's
+  `executablePath` launch option, and no bundled-browser download happens
+  at first use.
+- De-shadowing (Layer D6): the base image's aider venv ships a Python
+  `playwright` console script at `/venv/bin/playwright`, and `/venv/bin`
+  precedes `/usr/bin` on PATH, so it would shadow the pinned npm CLI
+  exactly as the venv `httpx` CLI shadowed the pd binary (Layer D4). Layer
+  D6 renames it to `py-playwright`; aider only imports the playwright
+  library, never its CLI. A missing script fails the build deliberately
+  (fail-closed).
+- Verification record (2026-11-19, commit f748eec): in-container checks
+  confirmed `@playwright/test` `1.65.1`, the npm CLI resolving at
+  `/usr/bin/playwright`, the venv CLI renamed to `py-playwright`, and an
+  offline test run against the system Chromium passing (1 passed, no
+  download).
+- To upgrade: bump the Layer D5 pin in `.agent/Dockerfile.aider`, re-record
+  it in the table above, rebuild via `./.agent/start.sh`, and re-run the
+  in-container checks (npm CLI resolution, `py-playwright` rename, offline
+  system-Chromium launch).
+
 ### Testing Tooling Pre-Provisioning Decision
 
 Decision (2026-11-19): the assistant image pre-provisions the shared
