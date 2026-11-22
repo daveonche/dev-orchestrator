@@ -235,8 +235,11 @@ applies, the step is not complete until its durable record is written:
    decisive output or bounded failure tail; and the one-line conclusion
    drawn. No raw diffs and no SEARCH/REPLACE markers — the commit-msg hook
    rejects bodies containing them.
-3. When aider auto-commits a subject-only message, amend that commit to add
-   the body before starting the next step. Body-command pairing (hard rule):
+3. With `auto-commits: false` (Commit Discipline), the step's closing
+   commit is emitted with the record body inside it — the normal path
+   needs no amend; when a commit was already created subject-only (e.g.,
+   by a tool or an older session), amend that commit to add the body
+   before starting the next step. Body-command pairing (hard rule):
    a drafted commit body is inert until the command that writes it is
    emitted — in the same reply as the draft, request the code-mode gate;
    after the gate reply, emit the command immediately (`git commit --amend`
@@ -258,6 +261,32 @@ applies, the step is not complete until its durable record is written:
    output as the evidence. A record that exists only in the transcript — or
    a drafted body whose command was never emitted — counts as unwritten, and
    the step counts as incomplete.
+
+## Commit Discipline (hard rule)
+
+Aider never commits on its own: `auto-commits: false` is set in
+`.agent/.aider.conf.yml` (read at aider launch). Every commit is one
+emitted command that stages the step's files and writes the subject and
+the durable record body together — one round-trip, and no step's changes
+are left uncommitted past its boundary.
+
+1. One commit per step, at the step boundary: after the step's
+   SEARCH/REPLACE edits are applied, emit a single command that (a) runs
+   the guard, (b) `git add`s exactly the step's edited files, and (c)
+   commits with the Conventional Commits subject and the record body
+   (Durable Step Records rule 2) in the same command. Never stage
+   unrelated files; never start the next step with this step's changes
+   uncommitted.
+2. Guard before every commit: HEAD is the expected commit and unpushed
+   (no `origin/` decoration in `git --no-pager log -1 --format='%h %d %s'`),
+   and `git --no-pager status --porcelain` lists exactly the step's
+   files. A failed guard means stop and report — never force past it.
+3. A step with no file changes still closes with its record: emit
+   `git commit --allow-empty` with the record as the message body
+   (Durable Step Records rule 3).
+4. Until the session restarts on the new config, aider may still offer
+   to auto-commit — decline those offers; the emitted command is the
+   only commit path.
 
 ## Context Hygiene
 
