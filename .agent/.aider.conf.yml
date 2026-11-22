@@ -109,7 +109,11 @@ dark-mode: true
 aiderignore: .agent/.aiderignore
 
 ## Enable/disable auto commit of LLM changes (default: True)
-auto-commits: true
+## Disabled (Commit Discipline in .agent/AGENTS.md): aider never commits
+## on its own; each step's changes are committed by one emitted command
+## that stages the step's files and writes subject + record body
+## together, so the record never lands in the wrong commit.
+auto-commits: false
 
 ## Attribute aider code changes in the git author name (default: True). If explicitly set to True, overrides --attribute-co-authored-by precedence.
 attribute-author: false
