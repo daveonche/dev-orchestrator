@@ -108,7 +108,7 @@ Notes:
 
 ### Pentest Toolkit Pins
 
-Components baked into `.agent/Dockerfile.aider` Layers F–H for the
+Components baked into `.agent/Dockerfile.aider` Layers D7 and F–H for the
 `$code-pentest` workflow (methodology vendored from Strix — see
 `.agent/specs/pentest/references/provenance.md`).
 
@@ -123,7 +123,14 @@ Components baked into `.agent/Dockerfile.aider` Layers F–H for the
 | naabu | `2.6.1` | exact, checksums.txt-gated (GitHub release) | Layer G |
 | semgrep | `1.182.1` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
 | bandit | `1.9.4` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
-| Strix skills (methodology) | commit `4ac5dc65e4c02afc8fdc22878716a83d481f00fb` | vendored + adapted, see provenance (9 of 9 vendored) | `.agent/specs/pentest/references/strix-skills/` |
+| ffuf | `2.3.0` | exact, checksums.txt-gated (GitHub release) | Layer G2 |
+| gitleaks | `8.30.1` | exact, checksums.txt-gated (GitHub release) | Layer G2 |
+| ast-grep | `0.51.3` | exact, per-arch SHA256-gated (GitHub release; no checksums.txt published) | Layer G3 |
+| arjun | `2.2.7` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
+| dirsearch | `0.5.0` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
+| wafw00f | `2.4.2` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
+| retire | `6.1.1` (npm global) | exact | Layer D7 |
+| Strix skills (methodology) | commit `a1ccf777d80e812edf23fc8b82bdc17def6143ac` | vendored + adapted, see provenance (9 of 9 vendored) | `.agent/specs/pentest/references/strix-skills/` |
 
 Notes:
 
@@ -136,21 +143,58 @@ Notes:
 - sqlmap migration (2026-10-26): moved from Layer F apt (bookworm-frozen 1.7.2) to Layer H pip at `1.10.10`, symlinked into `/usr/local/bin` like semgrep/bandit.
 - nmap decision (2026-10-26): bookworm's 7.93 kept; the lag vs. nmap.org releases is accepted in exchange for distro security updates; a pinned nmap.org tarball build was rejected as a heavier new pattern.
 - httpx de-shadowing (2026-10-26): the base image's aider venv ships a Python `httpx` console script, and `/venv/bin` precedes `/usr/local/bin` on PATH, so it shadowed the Layer G pd binary (bare `httpx` printed the Python CLI's usage line). Layer D4 renames it to `py-httpx`; aider only imports the httpx library, so the rename is inert outside the toolkit.
+- Toolkit expansion (2026-11-22): ffuf/gitleaks baked via the Layer G2 `gh_install` pattern (per-repo asset naming — gitleaks uses `x64`, not `amd64` — and each release's own checksums.txt); arjun/dirsearch/wafw00f joined Layer H after their PyPI provenance was confirmed via each project's Homepage URL; retire joined as Layer D7 (npm, exact-pinned).
+- ast-grep bake (2026-11-22): Layer G3, ShellCheck per-arch ARG pattern (ast-grep publishes no checksums.txt — hashes verified by downloading the 0.51.3 gnu zips: x86_64 `22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47`, aarch64 `5b44fd68e78744934b359b07badce347d4197ed50b341d50f1f99d056ecedb08`). The zip's second binary `sg` (ast-grep's alternate CLI) is deliberately not installed: Debian's own `sg` (setgid execution, passwd package) lives in /usr/bin and /usr/local/bin precedes it on PATH — the same shadowing class as the venv httpx/playwright CLIs (Layers D4/D6).
+- Expansion decisions (2026-11-22): trufflehog skipped (duplicate secret-scanner coverage vs gitleaks at ~4x the compressed size; its live secret-verification egress stays out), trivy skipped (container/OS-package CVE scanning is CI/supply-chain scope, not dynamic pentest; heaviest candidate at 50.3 MiB compressed), jwt_tool deferred (no PyPI package, no setup.py/pyproject — needs a hand-pinned git-tarball pattern), interactsh not baked (no OOB listener anywhere; blind-injection proof falls back to timing differentials and in-band reflection — recorded in the OWASP skill's A01 row).
+- Verification record (2026-11-22): `releases/latest` returned ffuf `2.3.0`, gitleaks `8.30.1` (GitHub API); arjun `2.2.7` (home_page `github.com/s0md3v/Arjun`), dirsearch `0.5.0` (project_urls Homepage `github.com/maurosoria/dirsearch`), wafw00f `2.4.2` (project_urls Homepage `github.com/EnableSecurity/wafw00f`) (PyPI JSON API); retire `6.1.1` (npm registry); ast-grep `0.51.3` (GitHub API; no checksums.txt published — per-arch SHA256 verified by downloading the gnu zips, hashes in the ast-grep bake note above). Re-run the same lookups when upgrading.
+- Size record (2026-11-22, measured): pre-expansion image `aider-agent:c-8cfe057263614096` 12,083,052,342 B → post-expansion `aider-agent:latest` 12,132,114,368 B; net +49,062,026 B (≈46.8 MiB, ~0.4% of the image). Layer-level (`docker history`): Layer H 421→430 MB (+9 MB — arjun/dirsearch/wafw00f plus their dependency trees), Layer G3 +56.6 MB (the ast-grep binary alone is 56,583,952 B extracted). Layer G2 (ffuf+gitleaks; 12 MiB of compressed release downloads) and Layer D7 (retire; 127 KiB unpacked) were not separately captured. The net is smaller than the measured layer additions, so an offsetting change exists in an unmeasured layer (candidate: Layer B's model revision re-resolving at build — unconfirmed); per-tool decomposition beyond the layers above is not derivable from the net.
+- In-container verification record (2026-11-22, `aider-agent:latest`, offline `--network none --user 0`): version output confirmed nmap 7.93, nuclei v3.11.1, subfinder v2.17.0, ffuf 2.3.0, gitleaks 8.30.1, ast-grep 0.51.3, semgrep 1.182.1, bandit 1.9.4, sqlmap `1.10.10#pip` (the suffix is sqlmap's own pip-install marker), dirsearch v0.5.0, retire 6.1.1, arjun 2.2.7 and wafw00f 2.4.2 (venv package metadata). httpx and naabu printed their pd banners — the binaries resolve and the shadowing signature (a Python usage line) is absent — with the version line outside the captured window; katana produced no output on `-version` in two sweeps. Those three are version-proven by the build's checksum gate (pd_install verifies each pinned asset against the release's checksums.txt; a mismatch fails the build), not by runtime output.
 
 Release-currency refresh procedure — policy: every toolkit pin tracks
 the current stable release at update time, never a stale one. Run this
 whenever a pin is suspected stale (resume anchor:
 `docs/workflow_state.md`):
 
-1. Re-verify the eight pins — GitHub `releases/latest` for
-   nuclei/httpx/subfinder/katana/naabu, PyPI JSON for
-   semgrep/bandit/sqlmap (the lookups in the verification record
-   above). Bump any that moved in `.agent/Dockerfile.aider` (Layer G
-   `pd_install` calls, Layer H pip pins) and the table above together.
+1. Re-verify the fifteen pins — GitHub `releases/latest` for
+   nuclei/httpx/subfinder/katana/naabu/ffuf/gitleaks/ast-grep, PyPI JSON
+   for semgrep/bandit/sqlmap/arjun/dirsearch/wafw00f, npm registry for
+   retire (the lookups in the verification records above). Bump any
+   that moved in `.agent/Dockerfile.aider` (Layer G `pd_install` calls,
+   Layer G2 `gh_install` calls, Layer G3 ARGs, Layer D7 npm pin, Layer H
+   pip pins) and the table above together.
    Gotcha: `httpx -version` prints a bare version with no "version"
    keyword, so the per-tool check must not grep for it; if it prints a
    usage line instead, the venv's Python httpx CLI is shadowing the pd
    binary again — re-check the Layer D4 rename.
+   Gotcha: `katana -version` produced no output in this image (two
+   sweeps, 2026-11-22) and httpx/naabu printed only their banners in a
+   5-line window — a missing binary prints "command not found", so
+   silence or a banner is not a missing tool; the pd tools' versions
+   are proven by the build's checksum gate (a mismatch fails the
+   build).
+   Gotcha: ast-grep publishes no checksums.txt — an upgrade re-hashes
+   both release zips into the Layer G3 ARGs; never carry the old hashes
+   over.
+   Gotcha: `./.agent/start.sh` is a launch script, not a build-only
+   command — run it from the host terminal only. Through aider it still
+   completes the build, then launches and attaches to the new container
+   and blocks until Ctrl-C (verified 2026-11-22); the launcher's own
+   warning says it must run on the host, where it also performs
+   stale-container cleanup. A Ctrl-C there is not a build failure: the
+   failure-tail grep finds no error markers after SIGINT — check
+   `docker images` for the new size before re-running anything.
+   Gotcha: the launcher's built image is `aider-agent:latest` (plus a
+   content tag `aider-agent:c-<hash>`), not
+   `paulgauthier/aider-full:latest` — the latter is the un-customized
+   base image (verified 2026-11-22: a per-tool version sweep against it
+   reported every tool missing). All in-container verification —
+   per-tool checks, size checks — targets `aider-agent:latest`.
+   Gotcha: bare `docker run` against the built image fails with
+   "unable to find user aider: no matching entries in passwd file" —
+   the image's USER config names a user absent from /etc/passwd
+   (verified 2026-11-22); the launcher masks this by always passing
+   `--user <host-uid>`. Manual in-container checks must pass an
+   explicit `--user` (e.g., `--user 0` for read-only version sweeps).
 2. nmap (bookworm 7.93): keep the distro version and confirm the
    accepted-lag note above still stands (recommended), or build a
    pinned nmap.org release tarball (heavier; new build pattern) —
