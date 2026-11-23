@@ -10,7 +10,7 @@ documentation when needed. Database resources are out of scope: the
 upstream `databases/` section was not distilled.
 
 **Source:** Coolify documentation — coollabsio/coolify-docs `content/docs`
-@ main `3b7c416` (distilled alongside Coolify app v4.4.6), upstream docs at
+@ main `4445fa9a` (distilled alongside Coolify app v4.7.6), upstream docs at
 [coolify.io/docs](https://coolify.io/docs).
 
 **Scope:** Coolify administration tasks in this repository — instance
@@ -45,10 +45,13 @@ in order:
    networking, notifications, security, MCP, or integrations. Detection is
    read-only; it never modifies project files.
 2. Freshness check: before using any `rules/` topic, compare the version
-   in `references/source-listing-4.4.6.json` against the latest stable
+   in `references/source-listing-4.7.6.json` against the latest stable
    Coolify release; if a newer stable exists, prompt to fetch that
    release's source listing and refresh the affected
-   `references/upgrade-notes/` and `rules/` files before relying on them.
+   `references/upgrade-notes/` and `rules/` files before relying on
+   them. Mid-refresh, `references/upgrade-notes/v4.4.6-to-v4.7.6.md`
+   records which areas are current at v4.7.6 and which still describe
+   v4.4.6.
 3. Load the task-matched rule files from the index below before giving
    guidance.
 
@@ -69,7 +72,7 @@ in order:
 - `rules/applications/sources/bitbucket.md` — public repos clone over HTTPS; private repos use an SSH URL with a deploy key.
 - `rules/applications/sources/cursor-origin.md` — deploy a private Cursor Origin repository over SSH with a private key stored in Coolify.
 - `rules/applications/sources/deploy-keys.md` — one SSH key → one private repository, read-only (clone + fetch only); use when a Git App cannot be installed.
-- `rules/applications/sources/gitea.md` — public repos clone over HTTPS; private repos use an SSH URL with a deploy key.
+- `rules/applications/sources/gitea.md` — Gitea/Forgejo/Codeberg: public HTTPS, deploy key, or Gitea / Forgejo App (OAuth2 — repo browsing, push + PR events).
 - `rules/applications/sources/github/actions.md` — GitHub Actions builds the image; Coolify deploys the published image via a **Docker Image** application.
 - `rules/applications/sources/github/app.md` — GitHub App = repository selection + automatic deployments + PR events through one integration.
 - `rules/applications/sources/github/auto-deploy.md` — auto-deploy defaults to **Deploy on push (webhooks)** with a GitHub App; manual-deployment behavior when changed.
@@ -78,8 +81,8 @@ in order:
 - `rules/applications/sources/github/public-repository.md` — deploy any public GitHub repository without a GitHub App or deploy key.
 - `rules/applications/sources/github/switch-apps.md` — switch an application's GitHub App when the repository moves to another account/org or the access policy changes.
 - `rules/applications/sources/gitlab.md` — public → HTTPS URL; one private repo or OAuth unavailable → deploy key (SSH URL + repo deploy key).
-- `rules/applications/sources/other-providers.md` — Forgejo, Gogs, self-hosted Git servers: **Public Repository** (unauthenticated HTTPS clone URL) or **Private Repository**.
-- `rules/applications/sources/public-repositories.md` — **Public Repository** only for repos that clone over HTTPS without authentication — never an SSH URL.
+- `rules/applications/sources/other-providers.md` — Azure DevOps, Gogs, self-hosted Git servers: public HTTPS, HTTPS credentials (v4.6.0+), or deploy key; Gitea/Forgejo → gitea rule.
+- `rules/applications/sources/public-repositories.md` — **Public Repository** only for repos that clone over HTTPS without authentication — never an SSH URL; private repos on custom hosts via HTTPS credentials.
 - `rules/core/automation/cron-syntax.md` — five-field cron fields, operators, field-specific values, named schedules, timezone, and validation for all Coolify schedules.
 - `rules/core/automation/deploy-webhooks.md` — authenticated deploy webhooks: deploy-only tokens, resource and tag URLs, request options, verification, and error handling.
 - `rules/core/automation/scheduled-tasks/create-a-task.md` — create a scheduled task: command, frequency, timeout, container selection; verify with Execute now.
@@ -168,10 +171,11 @@ in order:
 
 ## References index
 
-- `references/source-listing-4.4.6.json` — upstream source manifest for
+- `references/source-listing-4.7.6.json` — upstream source manifest for
   the distilled version; freshness-check input.
-- `references/upgrade-notes/` — version-specific upgrade notes (empty at
-  the v4.4.6 baseline).
+- `references/upgrade-notes/v4.4.6-to-v4.7.6.md` — version-specific
+  guidance for the v4.4.6 → v4.7.6 refresh: method, per-area status,
+  distilled deltas, new upstream pages.
 - `references/webhook-payload-reference.md` — per-event webhook JSON
   payload reference, distilled from upstream
   `content/docs/core/notifications/channels/webhook/payload-reference.mdx`.
