@@ -57,7 +57,7 @@ in `SKILL.md`; nothing here duplicates them.
 
 ## Version
 
-- Current Version: 1.1.0
+- Current Version: 1.2.0
 - Last Updated: 2026-11-23
 - Stability: Stable
 

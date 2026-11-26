@@ -84,45 +84,45 @@ in order:
 - `rules/applications/sources/other-providers.md` — Azure DevOps, Gogs, self-hosted Git servers: public HTTPS, HTTPS credentials (v4.6.0+), or deploy key; Gitea/Forgejo → gitea rule.
 - `rules/applications/sources/public-repositories.md` — **Public Repository** only for repos that clone over HTTPS without authentication — never an SSH URL; private repos on custom hosts via HTTPS credentials.
 - `rules/core/automation/cron-syntax.md` — five-field cron fields, operators, field-specific values, named schedules, timezone, and validation for all Coolify schedules.
-- `rules/core/automation/deploy-webhooks.md` — authenticated deploy webhooks: deploy-only tokens, resource and tag URLs, request options, verification, and error handling.
-- `rules/core/automation/scheduled-tasks/create-a-task.md` — create a scheduled task: command, frequency, timeout, container selection; verify with Execute now.
+- `rules/core/automation/deploy-webhooks.md` — authenticated deploy webhooks: deploy-only tokens, resource and tag URLs, POST request options (previews, `cancel_previous`), verification, and error handling.
+- `rules/core/automation/scheduled-tasks/create-a-task.md` — create a scheduled task: command, run-in-shell, frequency, timeout, container selection; verify with Execute now.
 - `rules/core/automation/scheduled-tasks/execution-history.md` — read **Recent executions**: statuses, timing, output inspection and download, stuck-execution and no-output handling.
-- `rules/core/automation/scheduled-tasks/manage-tasks.md` — update, enable/disable, run now, and permanently delete scheduled tasks.
+- `rules/core/automation/scheduled-tasks/manage-tasks.md` — update, enable/disable, automatic disable after repeated failures, run now, and permanently delete scheduled tasks.
 - `rules/core/automation/tags/deploy-by-tag.md` — redeploy every tagged application and service as one group from the dashboard or the tag's deploy webhook.
-- `rules/core/automation/tags/manage-tags.md` — create, assign, reuse, and remove team-scoped lowercase tags from a resource's **Tags** page.
+- `rules/core/automation/tags/manage-tags.md` — create, assign, connect from a tag, remove, and delete team-scoped lowercase tags.
 - `rules/core/backup-and-recovery/change-root-email.md` — change the root login email from the server terminal (`root:change-email`) when the dashboard method is unavailable.
-- `rules/core/backup-and-recovery/instance-backup.md` — instance backups cover Coolify's database only: schedule, retention, S3 copies, manual `pg_dump`, and saving `APP_KEY`.
+- `rules/core/backup-and-recovery/instance-backup.md` — instance backups cover Coolify's database only: schedule, retention, S3 copies, pre-update backup, manual `pg_dump`, and saving `APP_KEY`.
 - `rules/core/backup-and-recovery/instance-restore.md` — restore the instance database from a `.dmp` backup with the saved `APP_KEY`; SSH-key handling for replacement servers.
 - `rules/core/backup-and-recovery/reset-2fa.md` — clear an account's authenticator secret and recovery codes via Tinker when no recovery code works.
 - `rules/core/backup-and-recovery/reset-root-password.md` — reset the root password from the server terminal (`root:reset-password`); revokes root sessions and API tokens.
 - `rules/core/instance-management/downgrade.md` — downgrade the self-hosted control plane via `upgrade.sh <version>` with automatic updates disabled; database-compatibility warnings.
-- `rules/core/instance-management/environment-variables.md` — instance `.env` settings: PHP memory/workers, `SCHEDULED_JOBS_DISPATCH_MODE`, and how to recreate the container to apply them.
-- `rules/core/instance-management/instance-settings.md` — instance-wide settings: URL, redirects, registration, DNS validation, API/MCP, telemetry, updates, backup, email, OAuth providers.
+- `rules/core/instance-management/environment-variables.md` — instance `.env` settings: PHP memory/workers, `SCHEDULED_JOBS_DISPATCH_MODE`, `SSH_HOST_KEY_CHECKING`, `API_FAILED_REQUEST_RATE_LIMIT`, and how to recreate the container to apply them.
+- `rules/core/instance-management/instance-settings.md` — instance-wide settings: URL, redirects, registration, DNS validation, passkeys, API/MCP, outbound endpoints, telemetry, file downloads, updates, backup, email, OAuth providers.
 - `rules/core/instance-management/reverb-migration.md` — Soketi → Reverb: what changes, custom Compose overrides, ports 6001/6002, environment variables, Cloudflare configurations, verification.
 - `rules/core/instance-management/uninstallation.md` — remove a self-hosted instance (containers, volumes, network, `/data/coolify`, images) or Coolify Cloud services from connected servers.
 - `rules/core/instance-management/update-coolify-database.md` — migrate the internal PostgreSQL major version with `upgrade-postgres.sh`; rollback metadata and Compose override behavior.
-- `rules/core/instance-management/update.md` — update Coolify: automatic updates, dashboard **Upgrade Now**, or `upgrade.sh` (never `install.sh` on an existing instance).
-- `rules/core/networking/proxy/caddy/basic-auth.md` — HTTP basic auth requires a username + password before Caddy forwards the request; one shared credential.
+- `rules/core/instance-management/update.md` — update Coolify: update channels, automatic updates, dashboard **Upgrade now**, or `upgrade.sh` (never `install.sh` on an existing instance).
+- `rules/core/networking/proxy/caddy/basic-auth.md` — HTTP basic auth requires a username + password before Caddy forwards the request; one shared credential; bcrypt/Argon2id hashing options.
 - `rules/core/networking/proxy/caddy/custom-ssl-certs.md` — use custom certificates when your organization or another certificate authority issues them instead of Caddy's automatic certificates.
 - `rules/core/networking/proxy/caddy/dns-challenge.md` — default HTTP challenge needs public port 80; use the DNS challenge for wildcard certificates or when port 80 is unavailable.
-- `rules/core/networking/proxy/traefik/basic-auth.md` — HTTP basic auth requires a username + password before Traefik forwards a request; one shared credential.
-- `rules/core/networking/proxy/traefik/custom-middlewares.md` — Traefik middlewares change requests before they reach a resource: rate limits, response headers, IP allow lists, redirects.
+- `rules/core/networking/proxy/traefik/basic-auth.md` — HTTP basic auth requires a username + password before Traefik forwards a request; one shared credential; bcrypt cost tuning.
+- `rules/core/networking/proxy/traefik/custom-middlewares.md` — Traefik middlewares change requests before they reach a resource: rate limits, response headers, IP allow lists, redirects; own-router setups and the label-attachment caveat.
 - `rules/core/networking/proxy/traefik/custom-ssl-certs.md` — custom certificates when a private CA or organization-issued certificate replaces the `letsencrypt` resolver.
 - `rules/core/networking/proxy/traefik/dashboard.md` — new proxy configurations do not expose the dashboard; the upgrade removes the legacy dashboard router.
 - `rules/core/networking/proxy/traefik/dns-challenge.md` — default config uses the ACME HTTP challenge (public port 80 required); switch to the DNS challenge for wildcard certificates.
 - `rules/core/networking/proxy/traefik/dynamic-config.md` — Traefik separates startup configuration from dynamic routing configuration; Coolify stores file-based dynamic configuration.
 - `rules/core/networking/proxy/traefik/load-balancing.md` — a Traefik load-balancer service distributes requests for one domain across multiple upstream URLs.
-- `rules/core/networking/proxy/traefik/protect-services-with-authentik.md` — protect services with Traefik's `forwardAuth` middleware and an Authentik proxy provider.
-- `rules/core/networking/proxy/traefik/tls-certificates.md` — **Servers > [server] > Proxy > TLS Certificates** views and manages certificates stored in Traefik's `acme.json`.
+- `rules/core/networking/proxy/traefik/protect-services-with-authentik.md` — protect services with Traefik's `forwardAuth` middleware and an Authentik embedded outpost (single-application or domain-level forward auth).
+- `rules/core/networking/proxy/traefik/tls-certificates.md` — **Servers > [server] > Proxy > TLS Certificates** views and manages certificates stored in Traefik's `acme.json`, including deleting unused certificates.
 - `rules/core/networking/proxy/traefik/update.md` — respond to **Traefik patch update available** / **New Traefik minor version available** notices.
 - `rules/core/networking/proxy/traefik/wildcard-certs.md` — `*.example.com` covers first-level subdomains only — not the apex `example.com` or deeper levels.
 - `rules/core/notifications/channels/discord.md` — Discord delivery via a server incoming webhook; @here critical mentions; webhook-move and token-change troubleshooting.
-- `rules/core/notifications/channels/email.md` — email provider paths (hosted, system-wide, SMTP, Resend) are mutually exclusive; configuration and delivery troubleshooting.
+- `rules/core/notifications/channels/email.md` — email provider paths (hosted, system-wide, SMTP, Resend); multiple SMTP servers, host checks, commit details in deployment emails, and delivery troubleshooting.
 - `rules/core/notifications/channels/pushover.md` — Pushover delivery with the account user key plus an application API token; device registration required.
 - `rules/core/notifications/channels/slack-mattermost.md` — Slack incoming webhooks; Mattermost's compatible format configures on the same Coolify **Slack** page.
 - `rules/core/notifications/channels/telegram.md` — Telegram delivery via BotFather bot token, chat ID, and optional forum-topic routing with custom thread IDs.
-- `rules/core/notifications/channels/webhook/setup.md` — webhook channel: endpoint requirements, blocked ranges, queued delivery behavior (5 attempts, 10s backoff), no signature header.
-- `rules/core/notifications/events.md` — per-channel event selection: deployment, resource, backup, scheduled-task, and server event groups; rate limits.
+- `rules/core/notifications/channels/webhook/setup.md` — webhook channel: endpoint requirements (SSRF checks, allowed internal targets), response-status handling and channel auto-disable, no signature header.
+- `rules/core/notifications/events.md` — per-channel event selection: deployment, resource, backup, scheduled-task, and server event groups; repeated-failure throttling; always-sent notifications.
 - `rules/core/security/authentication/oauth/azure.md` — Microsoft Entra app registration for Azure OAuth sign-in.
 - `rules/core/security/authentication/oauth/bitbucket.md` — Bitbucket Cloud OAuth consumer in the workspace owning the integration.
 - `rules/core/security/authentication/oauth/discord.md` — Discord Developer Portal application for OAuth sign-in.
@@ -134,10 +134,10 @@ in order:
 - `rules/core/security/authentication/sso/clerk.md` — configure Clerk as the SSO provider (Coolify v4.3.0+).
 - `rules/core/security/authentication/sso/oidc.md` — generic OpenID Connect SSO: confidential web application at the identity provider, then Coolify configuration.
 - `rules/core/security/authentication/sso/zitadel.md` — configure Zitadel as the SSO provider (Coolify v4.3.0+).
-- `rules/core/security/credentials/api-tokens.md` — API tokens: permissions (`read`, `read:sensitive`, `write`, `deploy`, `root`), team scope, rotation, revocation triggers.
+- `rules/core/security/credentials/api-tokens.md` — API tokens: permissions (`read`, `read:sensitive`, `write`, `delete`, `deploy`, `root`), resource access scope, pause/roll/rotate, revocation triggers.
 - `rules/core/security/credentials/cloud-init-scripts.md` — reusable cloud-init scripts for Hetzner/DigitalOcean/Vultr provisioning; edit and delete semantics.
 - `rules/core/security/credentials/cloud-tokens.md` — provider tokens for Hetzner, DigitalOcean, Vultr, Hostinger: creation, scopes, validation limits, deletion guards.
-- `rules/core/security/credentials/ssh-keys.md` — SSH private keys for server connections and deploy keys: creation, authorization, rotation, deletion guards.
+- `rules/core/security/credentials/ssh-keys.md` — SSH private keys for server connections and deploy keys: key types, creation, authorization, one-click rotation, deletion guards.
 - `rules/integrations/networking/cloudflare/tunnels/all-resource.md` — expose all resources through one tunnel when there is no public IP, port forwarding is unavailable, or the server IP must stay private.
 - `rules/integrations/networking/cloudflare/tunnels/full-tls.md` — end-to-end TLS for apps that require HTTPS on Coolify itself (JWT issuance, callback URLs) while Cloudflare normally terminates TLS.
 - `rules/integrations/networking/cloudflare/tunnels/server-ssh.md` — connect a remote server to Coolify over SSH through a tunnel — hides the server IP and allows closing SSH ports.
