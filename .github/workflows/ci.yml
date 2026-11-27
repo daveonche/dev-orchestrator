@@ -97,6 +97,23 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
+      # The image's pentest venv layers are multi-GB, and the
+      # ubuntu-latest root volume also holds preinstalled toolchains
+      # (.NET, Android, GHC, CodeQL), which can exhaust the disk during
+      # layer extraction ("no space left on device"). Log the usage,
+      # free what this build does not need, then confirm the space.
+      - name: Report runner disk usage
+        run: |
+          df -h
+          docker system df
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker image prune --all --force
+          docker builder prune --force
+          df -h
+
       - name: Build image from .agent/Dockerfile.aider
         run: docker build --progress=plain -f .agent/Dockerfile.aider -t ai-assistant:ci .agent
         env:
