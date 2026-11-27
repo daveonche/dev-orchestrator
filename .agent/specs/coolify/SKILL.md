@@ -143,26 +143,26 @@ in order:
 - `rules/integrations/networking/cloudflare/tunnels/server-ssh.md` — connect a remote server to Coolify over SSH through a tunnel — hides the server IP and allows closing SSH ports.
 - `rules/integrations/networking/cloudflare/tunnels/single-resource.md` — expose one resource through a tunnel; the procedure starts by removing all domains from the **Domains** field.
 - `rules/mcp/what-is-mcp.md` — what Coolify's MCP server provides (tools, resources, prompts, Streamable HTTP) and what it does not bypass.
-- `rules/mcp/how-mcp-works.md` — connection flow, Bearer authentication and team scope, MCP primitives, and response boundaries.
-- `rules/mcp/setup.md` — enable the MCP endpoint, create a scoped token, connect a client, and verify access.
-- `rules/mcp/security.md` — least-privilege token selection, team scope, client configuration protection, and response boundaries.
-- `rules/mcp/troubleshooting.md` — 404/403/401 fixes, connection requirements, permission and resource-scope diagnosis, log availability.
+- `rules/mcp/how-mcp-works.md` — connection flow, Bearer authentication and team/resource scope, MCP primitives and permission hiding, and response boundaries.
+- `rules/mcp/setup.md` — enable the MCP endpoint (instance and team), create a scoped token, connect a client, and verify access.
+- `rules/mcp/security.md` — least-privilege token selection (`write`/`delete` split), team and resource scope, confirm-gated destructive actions, and response boundaries.
+- `rules/mcp/troubleshooting.md` — 404/403/401/-32003 fixes, connection requirements, permission and resource-scope diagnosis, log availability.
 - `rules/mcp/clients/claude-code.md` — add Coolify via `claude mcp add --transport http` with a Bearer header; verify with `get_current_team`.
 - `rules/mcp/clients/cursor.md` — add Coolify as a remote MCP server in Cursor's **Tools & Integrations**; verify with `get_current_team`.
 - `rules/mcp/clients/other-clients.md` — required configuration (URL, Streamable HTTP transport, Bearer token) for any compatible MCP client.
-- `rules/mcp/capabilities/teams.md` — `get_current_team` and `list_team_members`; MCP never switches teams during a request.
-- `rules/mcp/capabilities/servers.md` — server and destination tools: list/inspect servers, domains, resources, and Docker destinations.
-- `rules/mcp/capabilities/projects.md` — project, environment, and combined resource listing, fuzzy search, and tag tools.
-- `rules/mcp/capabilities/applications.md` — list/inspect applications and pull-request previews; sensitive fields stay redacted.
-- `rules/mcp/capabilities/databases.md` — list/inspect standalone databases, backup schedules, and backup executions.
-- `rules/mcp/capabilities/services.md` — list/inspect services and their application and database components.
-- `rules/mcp/capabilities/deployments.md` — list/inspect deployments; deploy, cancel, and start/stop/restart control (`stop` requires `confirm=true`).
-- `rules/mcp/capabilities/logs.md` — `get_logs` (500-line cap) and deployment log summaries; redaction is best effort.
-- `rules/mcp/capabilities/environment-and-storage.md` — env-key names, shared env keys, and storage mounts — key names only, never values.
-- `rules/mcp/capabilities/integrations.md` — GitHub App listing, repository, and branch tools; call `list_github_apps` first.
+- `rules/mcp/capabilities/teams.md` — team identity, members, audit events, and notification-channel settings; MCP never switches teams during a request.
+- `rules/mcp/capabilities/servers.md` — server, destination, metrics, proxy, cleanup, private-key, registry, and cloud-provider tools.
+- `rules/mcp/capabilities/projects.md` — project, environment, and combined resource listing, fuzzy search, tag tools, and project/tag management.
+- `rules/mcp/capabilities/applications.md` — list/inspect applications and previews; create, manage, and delete applications and previews.
+- `rules/mcp/capabilities/databases.md` — list/inspect standalone databases; create, manage, import, and back up databases.
+- `rules/mcp/capabilities/services.md` — list/inspect services and components; create and manage services.
+- `rules/mcp/capabilities/deployments.md` — list/inspect deployments; deploy, cancel, roll back, and start/stop/restart control (`stop` requires `confirm=true`).
+- `rules/mcp/capabilities/logs.md` — `get_logs` (100 default, 500 max) and deployment log summaries; redaction is best effort.
+- `rules/mcp/capabilities/environment-and-storage.md` — env keys and values, shared variables, storage mounts, and volume backups.
+- `rules/mcp/capabilities/integrations.md` — Git sources, repositories, branches, backup storages, integration tokens, DNS records, secret managers, and Cloudflare Tunnels.
 - `rules/mcp/capabilities/automation.md` — scheduled tasks and executions, unhealthy-resource detection, and infrastructure overview.
 - `rules/mcp/capabilities/prompts-and-resources.md` — `coolify://overview` and application resources; `troubleshoot_application` and `explain_failed_deploy` prompts.
-- `rules/mcp/capabilities/pagination.md` — `page`/`per_page` arguments (default 50, max 100) and `_pagination.next.args` continuation.
+- `rules/mcp/capabilities/pagination.md` — `page`/`per_page` arguments (default 50, max 100), `next.tool` continuation, and no-pagination exceptions.
 - `rules/services/configuration/docker-compose.md` — every Service stores a Compose definition: one-click templates vs user-defined via **Docker Compose Editor**.
 - `rules/services/configuration/environment-variables.md` — normal view, **Is Multiline?** for certificates/keys/config, **Is Literal?** value handling.
 - `rules/services/configuration/general.md` — **Service Name** identifies the resource in project/environment — changing it does NOT rename Compose services.
@@ -198,10 +198,12 @@ None — Coolify is a technology pack, not a framework pack.
 - Instance backups cover Coolify's database only — never application,
   database, or volume data — and `APP_KEY` must be saved separately or the
   backup cannot be restored.
-- MCP returns only the token team's resources; environment values are
-  never returned, and log redaction is best effort.
+- MCP returns only the token team's resources (and only the token's
+  access scope); environment values are returned only by `get_env_values`
+  (`read:sensitive`, team admin or owner), and log redaction is best
+  effort.
 - `@every_minute` is not a supported named schedule — use `every_minute`.
-- All MCP list tools return paginated data — read the pagination rule
+- Most MCP list tools return paginated data — read the pagination rule
   before iterating through large results.
 - Editor tooling associates `Dockerfile*` filenames with Dockerfile
   syntax; the Dockerfile build rule is therefore named
