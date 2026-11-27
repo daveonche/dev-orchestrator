@@ -13,7 +13,7 @@
 # Main model:
 
 ## Specify the model to use for the main chat
-model: openrouter/z-ai/glm-5.3-flash
+model: openrouter/google/gemini-4-neon
 
 #################
 # Model settings:
@@ -30,11 +30,11 @@ model-settings-file: .agent/.aider.model.settings.yml
 ## Specify multiple values like this:
 alias:
  - "Godmode:openrouter/anthropic/claude-fable-5.2"
- - "Genius:openrouter/openai/gpt-6.1-terra"
- - "Specialist:openrouter/z-ai/glm-5.3"
- - "Architect:openrouter/z-ai/glm-5.3-flash"
- - "Editor:openrouter/deepseek/deepseek-v4-flash-0731"
- - "Helper:openrouter/inclusionai/ling-3.0-flash"
+ - "Genius:openrouter/google/gemini-4-neon"
+ - "Specialist:openrouter/google/gemini-4-carbon"
+ - "Architect:openrouter/openai/gpt-6.1-terra"
+ - "Editor:openrouter/deepseek/deepseek-v4.1-flash-1017"
+ - "Helper:openrouter/z-ai/glm-5.3-flash"
 
 ## Set the reasoning_effort API parameter (default: not set)
 #reasoning-effort: xxx
@@ -52,10 +52,10 @@ architect: false
 auto-accept-architect: false
 
 ## Specify the model to use for commit messages and chat history summarization (default depends on --model)
-weak-model: openrouter/inclusionai/ling-3.0-flash
+weak-model: openrouter/z-ai/glm-5.3-flash
 
 ## Specify the model to use for editor tasks (default depends on --model)
-editor-model: openrouter/deepseek/deepseek-v4-flash-0731
+editor-model: openrouter/deepseek/deepseek-v4.1-flash-1017
 
 ## Soft limit on tokens for chat history, after which summarization begins. If unspecified, defaults to the model's max_chat_history_tokens.
 max-chat-history-tokens: 8000
