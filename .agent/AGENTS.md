@@ -106,6 +106,7 @@ task touches. Before creating or editing any file, check this mapping:
 | Coolify administration tasks (instance management, applications, services, networking, notifications, security, MCP, Cloudflare Tunnels) | `.agent/specs/coolify/SKILL.md` |
 | Pentest tool invocations (`nmap`, `sqlmap`, `nuclei`, `httpx`, `katana`, `subfinder`, `naabu`, `semgrep`, `bandit`) or `.agent/specs/pentest/` | `.agent/specs/pentest/SKILL.md` |
 | `*.php` files or PHP language-level guidance (also linked from framework packs' Language pack sections) | `.agent/specs/php-best-practices/SKILL.md` |
+| HTML, CSS, or client-side JS / modern web UI tasks (dialogs/popovers, forms, layout, animations, accessibility, CWV, web components) | `.agent/specs/modern-web-guidance/SKILL.md` |
 | Creating or editing anything under `.agent/specs/` (packs, `SKILL.md`, `SKILL.meta.md`, `rules/`, pack `references/`) | `.agent/specs/references/spec-pack-standard.md` |
 | Creating or editing anything under `.agent/workflows/` (`SKILL.md`, `SKILL.meta.md`, `references/`) | `.agent/specs/references/workflow-pack-standard.md` |
 
