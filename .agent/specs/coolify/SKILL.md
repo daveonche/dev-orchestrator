@@ -49,9 +49,8 @@ in order:
    Coolify release; if a newer stable exists, prompt to fetch that
    release's source listing and refresh the affected
    `references/upgrade-notes/` and `rules/` files before relying on
-   them. Mid-refresh, `references/upgrade-notes/v4.4.6-to-v4.7.6.md`
-   records which areas are current at v4.7.6 and which still describe
-   v4.4.6.
+   them. `references/upgrade-notes/v4.4.6-to-v4.7.6.md` records the
+   distilled deltas of the completed v4.4.6 → v4.7.6 refresh.
 3. Load the task-matched rule files from the index below before giving
    guidance.
 
@@ -140,7 +139,7 @@ in order:
 - `rules/core/security/credentials/ssh-keys.md` — SSH private keys for server connections and deploy keys: key types, creation, authorization, one-click rotation, deletion guards.
 - `rules/integrations/networking/cloudflare/tunnels/all-resource.md` — expose all resources through one tunnel when there is no public IP, port forwarding is unavailable, or the server IP must stay private.
 - `rules/integrations/networking/cloudflare/tunnels/full-tls.md` — end-to-end TLS for apps that require HTTPS on Coolify itself (JWT issuance, callback URLs) while Cloudflare normally terminates TLS.
-- `rules/integrations/networking/cloudflare/tunnels/server-ssh.md` — connect a remote server to Coolify over SSH through a tunnel — hides the server IP and allows closing SSH ports.
+- `rules/integrations/networking/cloudflare/tunnels/server-ssh.md` — connect a remote server to Coolify over SSH through a tunnel — managed-API, existing-tunnel, or manual setup; hides the server IP and allows closing SSH ports.
 - `rules/integrations/networking/cloudflare/tunnels/single-resource.md` — expose one resource through a tunnel; the procedure starts by removing all domains from the **Domains** field.
 - `rules/mcp/what-is-mcp.md` — what Coolify's MCP server provides (tools, resources, prompts, Streamable HTTP) and what it does not bypass.
 - `rules/mcp/how-mcp-works.md` — connection flow, Bearer authentication and team/resource scope, MCP primitives and permission hiding, and response boundaries.
@@ -163,9 +162,9 @@ in order:
 - `rules/mcp/capabilities/automation.md` — scheduled tasks and executions, unhealthy-resource detection, and infrastructure overview.
 - `rules/mcp/capabilities/prompts-and-resources.md` — `coolify://overview` and application resources; `troubleshoot_application` and `explain_failed_deploy` prompts.
 - `rules/mcp/capabilities/pagination.md` — `page`/`per_page` arguments (default 50, max 100), `next.tool` continuation, and no-pagination exceptions.
-- `rules/services/configuration/docker-compose.md` — every Service stores a Compose definition: one-click templates vs user-defined via **Docker Compose Editor**.
-- `rules/services/configuration/environment-variables.md` — normal view, **Is Multiline?** for certificates/keys/config, **Is Literal?** value handling.
-- `rules/services/configuration/general.md` — **Service Name** identifies the resource in project/environment — changing it does NOT rename Compose services.
+- `rules/services/configuration/docker-compose.md` — every Service stores a Compose definition: one-click templates vs user-defined via **Docker Compose Editor**; removed Compose services keep their components.
+- `rules/services/configuration/environment-variables.md` — normal view, **Is Multiline?** for certificates/keys/config, **Is Literal?** value handling; Compose defaults, `# coolify:` flags, env-values-in-logs redaction.
+- `rules/services/configuration/general.md` — **Service Name** identifies the resource in project/environment — changing it does NOT rename Compose services; component Advanced controls (gzip, path prefixes, service status, log drain).
 - `rules/services/configuration/networking.md` — private per-Service network (name based on the Service UUID) that components join automatically.
 - `rules/services/configuration/persistent-storage.md` — parsed storage is READ-ONLY on **Configuration > Persistent Storages** (grouped by component); add/change in Compose.
 
