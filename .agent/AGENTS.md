@@ -561,15 +561,22 @@ distinguish running from stuck; the user interrupting it is the failure
 mode this rule prevents. When the question is "which files match", prefer
 name-only output (`grep -rl`) over full-content output.
 
-**SEARCH-block hygiene (hard rule):** Draft every SEARCH/REPLACE edit by
-copying the SEARCH text verbatim from the target file's in-context copy —
-never reconstruct it from memory, a prior session, or a paraphrase — and
-anchor on the minimal unique span that covers the change. If a block fails
-to match, do not adjust it by guesswork: re-request the target file
-(re-loading is cheap and idempotent) and redraft from the fresh copy. Every
-failed edit makes aider emit its rules-bearing error text — the raw material
-for cross-session noise — so match-first drafting is noise reduction at the
-source.
+**SEARCH-block hygiene (hard rule):** Every file creation or edit MUST be
+emitted as a complete SEARCH/REPLACE block (verbatim file path alone on a
+line, quadruple-backtick fence, `<<<<<<< SEARCH`, `=======`,
+`>>>>>>> REPLACE`) — for new files, leave the `SEARCH` section empty
+between `<<<<<<< SEARCH` and `=======`. Never emit bare fenced file
+contents without SEARCH/REPLACE markers: aider ignores them and applies
+nothing. Self-check before sending any reply that creates or edits files:
+every target file block contains all three markers inside quadruple
+backticks. For existing files, copy the `SEARCH` text verbatim from the
+target file's in-context copy — never reconstruct it from memory, a prior
+session, or a paraphrase — and anchor on the minimal unique span that
+covers the change. If a block fails to match, do not adjust it by
+guesswork: re-request the target file (re-loading is cheap and idempotent)
+and redraft from the fresh copy. Every failed edit makes aider emit its
+rules-bearing error text — the raw material for cross-session noise — so
+match-first drafting is noise reduction at the source.
 
 ## Grounded Claims (hard rule)
 
