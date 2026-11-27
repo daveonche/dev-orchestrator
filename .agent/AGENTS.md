@@ -508,11 +508,15 @@ command detection never fires and no run offer appears.
 Before asking the user to run any command, first instruct the user to switch
 to `/code` and reply `run command`; only after that reply, emit the command.
 Never emit executable commands while in `/ask` mode or before the gate reply.
-Every emitted command must be aider-runnable: a single line (collapse
-`for`/`while`/`if` and heredocs into one line with `;` separators — aider
-executes replies line-by-line, so a multi-line block runs as broken
-fragments), in a fenced code block tagged with a shell language (for example,
-`bash`), with no prefix such as `/run`. Template blocks that only document a
+Every emitted command must be aider-runnable: a single physical line (collapse
+`for`/`while`/`if` and heredocs into one line with `;` separators, and never
+put literal newlines inside quoted strings such as `git commit -m` bodies —
+use separate single-line `-m "..."` flags per paragraph instead; aider
+executes replies line-by-line, so any line break splits the command into
+broken fragments and can execute body lines as shell commands), in a fenced
+code block tagged with a shell language (for example, `bash`), with no prefix
+such as `/run`. Self-check every emitted command block before sending: zero
+literal newlines inside the command. Template blocks that only document a
 pattern (e.g., the log-redirect pattern above) are not executable requests
 and are exempt.
 
