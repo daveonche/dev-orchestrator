@@ -43,7 +43,10 @@ def test_finding2_shellcheck_tarball_checksum_gated():
         assert f"ARG SHELLCHECK_SHA256_{arch}=" in text
     for digest in SHELLCHECK_DIGESTS:
         assert digest in text
-    download = text.find('curl -fsSL "https://github.com/koalaman/shellcheck')
+    # Flag-tolerant: the curl line may carry options (e.g. --retry) between
+    # -fsSL and the URL; match on the URL, not the full literal command.
+    match = re.search(r'curl -fsSL.*"https://github\.com/koalaman/shellcheck', text)
+    download = match.start() if match else -1
     verify = text.find("sha256sum -c -")
     extract = text.find("tar -xJf /tmp/shellcheck.tar.xz")
     assert -1 not in (download, verify, extract), "download/verify/extract step missing"
@@ -67,9 +70,11 @@ def test_finding4_actionlint_tarball_checksum_gated():
         assert match.group(1) in ACTIONLINT_DIGESTS, (
             f"ACTIONLINT_SHA256_{arch} must match a v1.7.12 checksums.txt digest"
         )
-    download = text.find(
-        'curl -fsSL "https://github.com/rhysd/actionlint/releases/download'
+    # Flag-tolerant: same rationale as the shellcheck finder above.
+    match = re.search(
+        r'curl -fsSL.*"https://github\.com/rhysd/actionlint/releases/download', text
     )
+    download = match.start() if match else -1
     verify = text.find("sha256sum -c -", download)
     extract = text.find("tar -xzf /tmp/actionlint.tar.gz")
     assert -1 not in (download, verify, extract), "download/verify/extract step missing"

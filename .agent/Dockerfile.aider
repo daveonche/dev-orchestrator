@@ -121,7 +121,7 @@ case "${TARGETARCH}" in
     arm) SC_ARCH=armv6hf ; SC_SHA256="${SHELLCHECK_SHA256_ARMV6HF}" ;;
     *) echo "Unsupported TARGETARCH for shellcheck: ${TARGETARCH}" >&2; exit 1 ;;
 esac
-curl -fsSL "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.${SC_ARCH}.tar.xz" -o /tmp/shellcheck.tar.xz
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 "https://github.com/koalaman/shellcheck/releases/download/${SHELLCHECK_VERSION}/shellcheck-${SHELLCHECK_VERSION}.linux.${SC_ARCH}.tar.xz" -o /tmp/shellcheck.tar.xz
 echo "${SC_SHA256}  /tmp/shellcheck.tar.xz" | sha256sum -c -
 tar -xJf /tmp/shellcheck.tar.xz -C /tmp
 install -m 0755 "/tmp/shellcheck-${SHELLCHECK_VERSION}/shellcheck" /usr/local/bin/shellcheck
@@ -144,7 +144,7 @@ case "${TARGETARCH}" in
     arm) AL_ARCH=armv6 ; AL_SHA256="${ACTIONLINT_SHA256_ARMV6}" ;;
     *) echo "Unsupported TARGETARCH for actionlint: ${TARGETARCH}" >&2; exit 1 ;;
 esac
-curl -fsSL "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_${AL_ARCH}.tar.gz" -o /tmp/actionlint.tar.gz
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_${AL_ARCH}.tar.gz" -o /tmp/actionlint.tar.gz
 echo "${AL_SHA256}  /tmp/actionlint.tar.gz" | sha256sum -c -
 mkdir -p /tmp/actionlint
 tar -xzf /tmp/actionlint.tar.gz -C /tmp/actionlint
@@ -172,7 +172,7 @@ case "${TARGETARCH}" in
     arm) GH_ARCH=armv6 ; GH_SHA256="${GH_SHA256_ARMV6}" ;;
     *) echo "Unsupported TARGETARCH for gh: ${TARGETARCH}" >&2; exit 1 ;;
 esac
-curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${GH_ARCH}.tar.gz" -o /tmp/gh.tar.gz
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${GH_ARCH}.tar.gz" -o /tmp/gh.tar.gz
 echo "${GH_SHA256}  /tmp/gh.tar.gz" | sha256sum -c -
 tar -xzf /tmp/gh.tar.gz -C /tmp
 install -m 0755 "/tmp/gh_${GH_VERSION}_linux_${GH_ARCH}/bin/gh" /usr/local/bin/gh
@@ -253,7 +253,9 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 # ---- Layer G: pentest toolkit (Go tools as pinned release binaries) ---------
 # Version-pinned and checksum-gated per arch (ShellCheck pattern): each zip's
-# SHA256 is pinned in ARGs and verified BEFORE extraction. To upgrade: bump
+# SHA256 is pinned in ARGs and verified BEFORE extraction. Downloads retry
+# transient truncation (curl exit 18 is not in curl's default --retry set).
+# To upgrade: bump
 # the tool's version and both SHA256 ARGs together (from the release's
 # <tool>_<version>_checksums.txt or by hashing the release zips).
 ARG NUCLEI_VERSION=3.11.1
@@ -281,7 +283,7 @@ pd_install() {
         *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
     esac
     asset="${tool}_${version}_linux_${arch}.zip"
-    curl -fsSL -o "/tmp/${asset}" \
+    curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 -o "/tmp/${asset}" \
         "https://github.com/${repo}/releases/download/v${version}/${asset}"
     echo "${sha}  /tmp/${asset}" | sha256sum -c -
     unzip -p "/tmp/${asset}" "${tool}" > "/usr/local/bin/${tool}"
@@ -318,7 +320,7 @@ gh_install() {
         *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;;
     esac
     asset="${tool}_${version}_linux_${arch}.${ext}"
-    curl -fsSL -o "/tmp/${asset}" \
+    curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 -o "/tmp/${asset}" \
         "https://github.com/${repo}/releases/download/v${version}/${asset}"
     echo "${sha}  /tmp/${asset}" | sha256sum -c -
     mkdir -p "/tmp/${tool}-extract"
@@ -350,7 +352,7 @@ case "${TARGETARCH}" in
     arm64) AG_ARCH=aarch64 ; AG_SHA256="${ASTGREP_SHA256_AARCH64}" ;;
     *) echo "Unsupported TARGETARCH for ast-grep: ${TARGETARCH}" >&2; exit 1 ;;
 esac
-curl -fsSL "https://github.com/ast-grep/ast-grep/releases/download/${ASTGREP_VERSION}/app-${AG_ARCH}-unknown-linux-gnu.zip" -o /tmp/ast-grep.zip
+curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 "https://github.com/ast-grep/ast-grep/releases/download/${ASTGREP_VERSION}/app-${AG_ARCH}-unknown-linux-gnu.zip" -o /tmp/ast-grep.zip
 echo "${AG_SHA256}  /tmp/ast-grep.zip" | sha256sum -c -
 unzip -p /tmp/ast-grep.zip ast-grep > /usr/local/bin/ast-grep
 chmod 0755 /usr/local/bin/ast-grep
