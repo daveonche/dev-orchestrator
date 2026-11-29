@@ -30,6 +30,9 @@ ALLOWED_TOP_LEVEL_ENTRIES = {
     ".env.example", "Dockerfile.aider",
     # license/readme deliverables (Step 5)
     "LICENSE", "LICENSE.md", "README", "README.md",
+    # project agent-context documentation at the repo root (AFM placement:
+    # the main project AGENTS.md lives at the repository root)
+    "AGENTS.md",
 }
 
 
@@ -90,8 +93,11 @@ def test_agent_dir_is_single_assistant_configuration_home():
                 ".agent/ is the single home for assistant configuration"
             )
 
-    # the assistant's runtime and prompt home are not duplicated at the top level
-    for artifact in ("AGENTS.md", "start.sh", "launcher.py",
+    # the assistant's runtime and prompt home are not duplicated at the top
+    # level; AGENTS.md is exempt: the root AGENTS.md is the project's own
+    # agent-context documentation (AFM placement), not assistant
+    # configuration, while .agent/AGENTS.md stays the assistant prompt home
+    for artifact in ("start.sh", "launcher.py",
                      "workflows", "specs"):
         assert not (PROJECT_ROOT / artifact).exists(), (
             f"assistant configuration artifact {artifact!r} found at the top level; "

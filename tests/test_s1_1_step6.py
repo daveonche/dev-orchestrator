@@ -67,6 +67,9 @@ ALLOWED_TOP_LEVEL_ENTRIES = {
     ".env.example", "Dockerfile.aider",
     # license/readme deliverables (Step 5)
     "LICENSE", "LICENSE.md", "README", "README.md",
+    # project agent-context documentation at the repo root (AFM placement:
+    # the main project AGENTS.md lives at the repository root)
+    "AGENTS.md",
 }
 
 
