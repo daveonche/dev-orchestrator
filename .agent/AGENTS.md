@@ -217,6 +217,16 @@ draft it as a new file (empty SEARCH block) at the first checkpoint.
     context: request it again with `/read-only docs/workflow_state.md`
     and wait for the user to add it before proceeding.
 
+14. At every step boundary, update this state file before the step
+    closes: draft the update in the same reply as the step's edits —
+    replace the `Last completed` line with the step's one-line summary
+    (rule 7), refresh `Last updated` (rule 6), and adjust `Next`,
+    `Command`, and `Reload to resume` only when the position or the
+    minimal reload set changed. The step-boundary commit stages it with
+    the step's files (Commit Discipline rule 1). If the step fails
+    verification before its commit, the fixing round's draft corrects
+    the premature `Last completed` line.
+
 ## Durable Step Records (hard rule)
 
 At every workflow step's completion, run this trigger check before
@@ -272,19 +282,26 @@ the durable record body together — one round-trip, and no step's changes
 are left uncommitted past its boundary.
 
 1. One commit per step, at the step boundary: after the step's
-   SEARCH/REPLACE edits are applied, emit a single command that (a) runs
-   the guard, (b) `git add`s exactly the step's edited files, and (c)
-   commits with the Conventional Commits subject and the record body
-   (Durable Step Records rule 2) in the same command. Never stage
-   unrelated files; never start the next step with this step's changes
-   uncommitted.
-2. Guard before every commit: HEAD is the expected commit and unpushed
-   (no `origin/` decoration in `git --no-pager log -1 --format='%h %d %s'`),
-   and `git --no-pager status --porcelain` lists exactly the step's
-   files. A failed guard means stop and report — never force past it.
-3. A step with no file changes still closes with its record: emit
-   `git commit --allow-empty` with the record as the message body
-   (Durable Step Records rule 3).
+   SEARCH/REPLACE edits are applied (including the workflow-state update,
+   Session State Persistence rule 14), emit a single command that (a) runs
+   the guard, (b) `git add`s exactly the step's edited files plus
+   `docs/workflow_state.md`, (c) commits with the Conventional Commits
+   subject and the record body (Durable Step Records rule 2), and (d)
+   pushes with `git push origin main` — chained with `&&`, so a
+   hook-rejected commit is never pushed. Never stage unrelated files;
+   never start the next step with this step's changes uncommitted or
+   unpushed.
+2. Guard before every commit: HEAD is the expected commit — hash and
+   subject match in `git --no-pager log -1 --format='%h %d %s'`; an
+   `origin/main` decoration on it is expected once rule 1's per-step push
+   is active and is not a guard failure — and `git --no-pager status --porcelain`
+   lists exactly the step's files, `docs/workflow_state.md` included. A
+   failed guard means stop and report — never force past it.
+3. A step whose only file change is the workflow-state update still
+   closes with its record: stage `docs/workflow_state.md` and commit it
+   with the record as the message body (Durable Step Records rule 3) —
+   the `--allow-empty` form applies only when even the state update
+   changed nothing.
 4. Until the session restarts on the new config, aider may still offer
    to auto-commit — decline those offers; the emitted command is the
    only commit path.
