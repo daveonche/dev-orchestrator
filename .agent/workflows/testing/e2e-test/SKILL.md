@@ -114,8 +114,8 @@ Write the tests per the approved plan, applying the Core Rules below in the proj
 
 [STEP 6] Sprint-Close Handoff
 
-- If `$code-security-audit` has not run for this sprint, suggest running it now — the two gates share the sprint-close session.
-- This gate is not a chain phase: record its completion via `$session-checkpoint` or the sprint notes, not in the chain's phase checklist.
+- If `$code-security-audit` has not run for this sprint, suggest running it now — it shares the sprint-close session with Phase 4B.4/7B.4 (`$testing-e2e-test`).
+- Record completion in the chain's completion checklist and via `$session-checkpoint`.
 
 ## Core Rules
 

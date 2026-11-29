@@ -102,10 +102,10 @@ Write the tests per the approved plan, applying the consolidated rules (`referen
 3. When the user asks to save, output the report (skeleton in `references/templates.md`): components and states covered, test files created, run results, contract mismatches found and fixed, and known gaps or quarantined flakes.
 
 ### [STEP 6] Handoff
-- If `$testing-integration-test S<X.Y>` has not run for this story, suggest it next — the two gates are per-story siblings.
-- If both per-story gates are done and the sprint has more stories, suggest the next story's `$planning-story-analysis S<X.Y+1>` (chain Phase 3/6).
-- If this was the sprint's last story, suggest the sprint-close gates: `$testing-e2e-test` and `$code-security-audit` (they share the sprint-close session).
-- Record gate completion via `$session-checkpoint` or the sprint notes, not in the chain's phase checklist.
+- If `$testing-integration-test S<X.Y>` (Phase 4B.3/7B.3) has not run for this story, suggest it next.
+- If both per-story test phases (4B.2/7B.2 and 4B.3/7B.3) are done and the sprint has more stories, suggest the next story's `$planning-story-analysis S<X.Y+1>` (chain Phase 3/6).
+- If this was the sprint's last story, suggest Phase 4B.4/7B.4 (`$testing-e2e-test`) and the on-demand `$code-security-audit` gate (they share the sprint-close session).
+- Record completion in the chain's completion checklist and via `$session-checkpoint`.
 
 ## Status Command
 When `#component-test-status` is seen, present the current step, last completed step, and next action using the status template in `references/templates.md`. Never advance the workflow, skip steps, or change state. If the state is unclear, ask the user which step was last completed before answering.
