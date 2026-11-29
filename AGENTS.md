@@ -23,3 +23,23 @@ Each element of the command is mandatory:
 ## Testing instructions
 
 - Run the test command and fix failures before finishing a change.
+
+## Release commands
+
+When the user types `release auto` or `release <version>` in chat, run the
+release script in the log-redirect form — it runs the pytest suite twice
+(clean-tree preflight and post-bump validation) and would flood the context
+bare:
+
+- `release auto`:
+  `mkdir -p .log && ./scripts/release.sh --auto > .log/release.log 2>&1 && echo OK || { echo FAILED; grep -nE "error|FAILED|ERROR" .log/release.log | tail -n 20; }`
+- `release <version>`:
+  `mkdir -p .log && ./scripts/release.sh <version> > .log/release.log 2>&1 && echo OK || { echo FAILED; grep -nE "error|FAILED|ERROR" .log/release.log | tail -n 20; }`
+
+`<version>` is the v-prefixed tag to cut; add the prefix when the user types a
+bare number (`release 2.0.3` runs `./scripts/release.sh v2.0.3`), per the
+script's own validation. `--auto` instead increments the current pinned
+reference's patch segment. The script enforces its prerequisites itself
+(branch main, clean tree, in sync with origin/main, tag unused) and dies with
+an `error:` line into the log when they fail — report the failure tail, never
+retry blindly. OK means the bump was committed, tagged, and pushed to origin.
