@@ -54,9 +54,9 @@ From the story steps report and the implementation files, present the inventory 
 - Components in scope, per story step, with their render states (loading, empty, error, success) and props/emitted-events contracts
 - External edges per component: network calls (double via network interception) and browser APIs (double at the edge) — internal collaborators (child components, stores, routers) are never doubled
 - User-facing roles, labels, and text available as locator anchors
-- Component tooling detected from the dependency definition file and config, with its runtime (real browser vs jsdom)
+- Component tooling detected from the dependency definition file and config, with its runtime (real browser vs jsdom); when the project declares none, detection falls back to the orchestrator's baked-in @playwright/test (exact-pinned in Layer D5 of `.agent/Dockerfile.aider` — the source of truth for its version; never describe it as "latest"), and the project-level Playwright config is created at gate time (system Chromium via `executablePath`, per Layer D5)
 
-If no component tooling is installed, present the two options with default (template in `references/templates.md`) and route the chosen setup through `$code-dependency-management`.
+If no component tooling is installed, fall back to the orchestrator's baked-in @playwright/test (exact-pinned in Layer D5 of `.agent/Dockerfile.aider` — the source of truth for its version; never describe it as "latest") and proceed with it. Present the two options with default (template in `references/templates.md`) and route the chosen setup through `$code-dependency-management` only when the baked-in runner is genuinely unavailable (e.g., the pinned CLI does not resolve on PATH).
 
 [STOP - Wait for the user to approve the inventory and the tooling choice]
 
