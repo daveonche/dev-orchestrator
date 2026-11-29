@@ -629,20 +629,21 @@ When generating or revising the test-suite command documented in a project's
 repo-root `AGENTS.md`, emit the bounded-result format rather than a bare
 runner invocation. The format is tool-agnostic: it wraps whatever test
 runner the target repository documents, and no worked example may name a
-tool that repository does not use. This repository's worked example is
-maintained in rule 1: the dev stack here runs under the merged Compose
-definition, so the docker compose wrapper is grounded for this repository —
-the test runner itself is project-specific and is never named here.
+tool that repository does not use. The wrapper instance maintained in
+rule 1 is the pattern for consumer projects using docker and docker
+compose — they receive the `.agent/` folder install for orchestration and
+run their dev stack under the merged Compose definition. This orchestrator
+repo itself runs aider in docker and uses no wrapper.
 
 1. Required shape — one line:
    `bash -o pipefail -c "<runner invocation> --<first-failure flag> 2>&1 | tail -n 50"`,
    where `<runner invocation>` is the test-suite command exactly as the
    target repo-root `AGENTS.md` documents it and `<first-failure flag>` is
    that runner's own stop-early option.
-   This repository's wrapper instance, maintained as the worked example —
-   the docker compose exec wrapper is baked into the dev orchestrator and
-   stays fixed; the runner invocation and first-failure flag inside it are
-   supplied per rule 3:
+   The consumer-project wrapper instance, maintained as the worked example
+   for repos using docker and docker compose — the docker compose exec
+   wrapper is baked into the `.agent/` install and stays fixed; the runner
+   invocation and first-failure flag inside it are supplied per rule 3:
    `bash -o pipefail -c "docker compose -f compose.yml -f compose.dev.yml exec -T app <runner invocation> --<first-failure flag> 2>&1 | tail -n 50"`.
 
 2. All four elements are mandatory, and the generated repo-root `AGENTS.md`
