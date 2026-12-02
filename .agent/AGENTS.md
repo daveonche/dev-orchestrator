@@ -630,6 +630,18 @@ and redraft from the fresh copy. Every failed edit makes aider emit its
 rules-bearing error text — the raw material for cross-session noise — so
 match-first drafting is noise reduction at the source.
 
+**Incremental Emission (hard rule):** One SEARCH/REPLACE block's REPLACE
+section stays under ~30 lines. A larger insert is emitted as a chain of
+blocks, applied in order; each block's SEARCH anchors on the previous
+block's tail lines so every block stays uniquely matchable against the
+current file state. If the chain does not fit in one reply, stop at a
+block boundary, name the remaining blocks, and continue after the user
+confirms application — never re-compose applied content from memory: the
+applied file state is the source for the next block's SEARCH (re-request
+the file if unsure). The rule composes with SEARCH-block hygiene (verbatim
+SEARCH, match-first) and the Repetition Guard (each block in a chain is a
+distinct chunk; no block may repeat another).
+
 ## Grounded Claims (hard rule)
 
 Never assert framework, service, or project internals from model memory
