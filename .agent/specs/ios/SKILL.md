@@ -5,7 +5,8 @@ assistant loads this file when iOS is the detected project framework; it
 records only what general iOS knowledge cannot supply.
 
 **Source:** distilled from upstream `gstack` iOS skills
-(`ios-design-review`, `ios-qa`, `ios-fix`, `ios-clean`).
+(`ios-design-review`, `ios-qa`, `ios-fix`, `ios-clean`, `ios-sync`),
+gstack VERSION 1.106.5.0.
 
 **Scope:** delta guidance only — local deviations, project constraints, and
 pointers into this pack. General iOS practices and API knowledge are
@@ -29,6 +30,11 @@ general iOS knowledge; project deltas recorded here take precedence.
 2. Determine the project's iOS toolchain from the Xcode project and Swift
    package files (e.g., `project.pbxproj`, `Package.resolved`).
 3. Load only the rule files the current task touches (index below).
+4. Freshness check: before using any `rules/` topic, compare the version
+   in `references/source-listing-1.106.5.0.json` against the latest
+   stable upstream `gstack` release; if a newer stable exists, prompt to
+   fetch that release's source listing and refresh the affected files
+   before relying on them.
 
 ## Rules index
 
@@ -36,12 +42,15 @@ general iOS knowledge; project deltas recorded here take precedence.
   accessibility audit rubric for iOS screens.
 - `rules/device-qa-and-release-safety.md` — real device reproduction,
   Release build isolation, and iOS 26 testing limits.
+- `rules/ios-sync.md` — debug bridge regeneration: version detection,
+  regenerator behavior, generated vs handwritten separation, snapshot
+  markers, verification, and failure modes.
 
 ## References index
 
-No distilled references yet — `references/` is empty. Version-specific
-guidance will live here once distilled; until then, continue on general
-iOS knowledge.
+- `references/source-listing-1.106.5.0.json` — provenance manifest
+  naming the upstream `gstack` version this pack distills; input to the
+  freshness check in Before advising.
 
 ## Language pack
 

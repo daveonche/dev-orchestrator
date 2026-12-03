@@ -3,7 +3,8 @@
 ## Purpose
 
 This metadata file describes the ios spec pack entry (`SKILL.md`), which
-indexes distilled iOS design review and real device QA rules. The delta
+indexes distilled iOS design review, real device QA, and debug bridge
+regeneration rules. The delta
 conventions, role, detection steps, indexes, and load procedure live in
 `SKILL.md`; nothing here duplicates them.
 
@@ -18,7 +19,7 @@ conventions, role, detection steps, indexes, and load procedure live in
 
 - Complexity: Low
 - Cognitive Load: Low
-- Technical Depth: iOS/Swift toolchain; content pending distillation
+- Technical Depth: iOS/Swift toolchain
 
 ## Usage Guidelines
 
@@ -42,15 +43,17 @@ conventions, role, detection steps, indexes, and load procedure live in
   copies of the entry file.
 - Keep workflow instructions and indexes in `SKILL.md`; do not duplicate
   them here.
+- ios-sync distilled from upstream gstack VERSION 1.106.5.0; provenance
+  in `references/source-listing-1.106.5.0.json`.
 
 ## AI Assistant Compatibility
 
-- LLM: Gemini 4 Neon
+- LLM: GLM 5.3 Flash
 - Tested With: Aider
 
 ## Version
 
-- Current Version: 0.2.0
+- Current Version: 0.3.0
 - Last Updated: 2026-12-03
 - Stability: Active
 
