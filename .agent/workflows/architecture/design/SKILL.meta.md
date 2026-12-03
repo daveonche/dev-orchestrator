@@ -3,7 +3,7 @@
 ## AI Assistant Compatibility
 
 - Tested With: Aider
-- LLM: Gemini 4 Neon
+- LLM: GLM 5.3 Flash
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -45,13 +45,14 @@
 
 ## Gotchas / Sync Notes
 
+- Source: grounding rules distilled from upstream gstack skills (plan-tune, plan-eng-review, plan-ceo-review, plan-design-review, plan-devex-review, office-hours, spec), gstack VERSION 1.106.5.0.
 - Mermaid diagrams must be linked as PNG images; never embed the Mermaid diagram source in documentation markdown.
 - Never assume a specific application type (UI/CLI/Service). Confirm the application type with the user before making decisions.
 - Keep workflow instructions authoritative in SKILL.md. Do not duplicate full workflow steps or implementation details here.
 
 ## Version
 
-- Current Version: 1.2.0
+- Current Version: 1.3.0
 - Last Updated: 2026-12-03
 - Stability: Experimental
 

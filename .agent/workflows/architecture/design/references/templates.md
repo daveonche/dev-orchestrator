@@ -77,6 +77,17 @@ Core Architectural Decisions:
    - Data Flow Paths: [happy, nil/missing, empty, and error paths]
    - Single Points of Failure & Rollback Posture: [SPOFs + rollback path]
 
+6. Grounding Checks (gstack distillation)
+   - Data model: [tables/columns vs JSON, justified by queries, integrity rules, update boundaries]
+   - Concrete harm: [the harm each constraint, layer, or abstraction prevents; drop any with none named]
+   - Coverage: [error paths, observability, and tests this shape covers; name any 90 percent shortcut accepted]
+   - Error quadruple: [class, trigger, handler, and user visible result per error path]
+   - Defaults & overrides: [each opinionated default and its escape hatch]
+   - Specificity: [concrete components, protocols, and boundaries named]
+   - Zero decisions left: [open design decisions remaining; target none]
+   - Falsifiable check: [one observable check that the architecture holds]
+   - One way doors: [irreversible choices flagged for explicit confirmation]
+
 Please review these architectural decisions:
 - Request clarification on any points
 - Suggest additions or changes needed
@@ -109,6 +120,9 @@ Please review these architectural decisions:
 
 ## NOT in Scope
 [Explicitly excluded items and deferred decisions]
+
+## Verification
+[One falsifiable, observable check that the architecture holds, plus flagged one way doors]
 ```
 
 ## Status Template (`#architecture-status`)

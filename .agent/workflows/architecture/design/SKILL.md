@@ -35,6 +35,8 @@ Ask the user: "Are the requirements and tech-stack files currently loaded in you
 
 Present the Context Verification Template from `references/templates.md`. Fill `✓`/`✗` only from files the user named or that were added this session — never from transcript recall (Critical Rule 3). If either file is missing or unclear, ask the user to provide the path.
 
+Inspect before asking (gstack plan-tune, spec): when the repository already holds code or docs, read them and cite what you found before asking the user anything. Never ask a question the repository or a command can answer; only product and preference calls reach the user.
+
 [STOP - If items missing or application type unconfirmed, wait for user input]
 
 ### [STEP 2] Scope Confirmation
@@ -62,6 +64,16 @@ Before proposing a final architecture, apply **Two Shapes Before One**:
    - Both shapes, the pick, and the depth rationale.
    - Red-flag screening results and any shape revisions.
    - Core components/layers, cross-cutting concerns (including concrete security boundaries and specific error/rescue handling), and integration patterns (including happy/nil/empty/error data flow paths, one realistic failure per integration, single points of failure, and rollback posture).
+5. Apply the grounding rules distilled from the gstack plan reviews (full text in `references/rules.md`, rules 11 to 22):
+   - Data model: storage follows the data's queries, integrity rules, and update boundaries, not file count.
+   - Concrete harm only: every constraint, layer, or abstraction names the concrete harm it prevents.
+   - Completeness is coverage: prefer the shape covering the whole requirement over the 90 percent shortcut; at equal coverage, choose the smaller shape.
+   - Error quadruple: each error path names its class, trigger, handler, and user visible result; zero silent failures.
+   - Observability is launch scope: logs, metrics, and alerts are core components, not later additions.
+   - Defaults need overrides: every opinionated default documents its escape hatch.
+   - Specificity over vibes: name concrete components, protocols, and boundaries.
+   - Zero decisions left: the doc leaves no design decisions for the implementer and quantifies with exact counts, metrics, and targets.
+   - Falsifiable verification: the doc states one observable check that the architecture holds.
 
 [STOP - Loop until user replies 'proceed']
 
@@ -106,7 +118,7 @@ When in `/code` mode and `implement documentation` is received:
    - [ ] Architectural decisions, two shapes comparison, and red-flag fixes match `[STEP 3]`
    - [ ] Mermaid script matches the reviewed script from `[STEP 4]`
    - [ ] Generated diagram is saved as PNG and linked from documentation
-   - [ ] Core layers, cross-cutting concerns, integration patterns, failure modes, component interactions, interface contracts, and NOT in scope are covered
+   - [ ] Core layers, cross-cutting concerns, integration patterns, failure modes, component interactions, interface contracts, NOT in scope, and the falsifiable verification check are covered
 
 ## Status Command (`#architecture-status`)
 
@@ -116,6 +128,8 @@ When `#architecture-status` is seen, respond using the Status Template from `ref
 
 - **Design-twice comparison:** Prefer the shape with deeper modules (fewer cross-boundary calls, single owner per state) over the one with more pass-through layers.
 - **Documentation path:** Default to `docs/architecture/architecture.md` and `docs/architecture/architecture.png` unless the project specifies another path.
+- **Dream state:** Prefer the shape that reaches the 12 month ideal without a rewrite (gstack plan-ceo-review).
+- **One way doors:** Flag irreversible choices (data model, API contracts, state ownership) in the doc and confirm them explicitly; never auto decide them.
 
 ## Consolidated Rules
 
