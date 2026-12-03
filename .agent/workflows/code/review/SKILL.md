@@ -52,6 +52,7 @@ First, check for these essential items in the available project context:
 2. Optional coding convention file or explicit convention instructions
 
 Present findings exactly like this:
+
 ```text
 I have found in the context:
 ✓ Review scope: [scope]
@@ -135,8 +136,8 @@ Reply with the number(s) to implement, or 'all'."
 After the user selects improvements, confirm the exact list before switching to code mode. Say:
 "Here are the selected improvements I will implement:
 
-- <Improvement A>
-- <Improvement B>
+- [Improvement A]
+- [Improvement B]
 
 Does this list match your intent? Reply 'confirmed' to proceed."
 
