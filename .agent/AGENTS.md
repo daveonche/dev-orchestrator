@@ -758,6 +758,20 @@ while emitting, not as post-hoc review:
    loops. This rule lowers their probability and defines the recovery path;
    the user-side interrupt (Ctrl-C) remains the backstop of last resort.
 
+## Date Source (hard rule)
+
+Any output that needs a date must take it from the date command's output, never from memory, the chat, or an older value in a file. This covers `Last Updated` lines, `Last updated` lines in the state file, commit or report dates, history timestamps, and any other dated text.
+
+Use this command, emitted in `/code` mode under the code mode gate:
+
+```bash
+out=$(date +%F); [ -n "$out" ] && printf '%s\n' "$out" || echo "EMPTY: date returned no output"
+```
+
+1. Run the command before writing any dated text, then use the printed date exactly as shown.
+2. Never copy a date from a previous file, commit, or reply.
+3. If the command cannot run or returns `EMPTY`, stop and ask the user for today's date instead of guessing.
+
 ## Critical Rules
 
 1. When the user needs to run `/read-only` or `/drop`, output the command inline as part of the sentence — embed the exact command in the sentence, never a paraphrase. Do not execute these commands yourself.

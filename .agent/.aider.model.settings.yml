@@ -41,7 +41,7 @@
   edit_format: diff
   extra_params:
     extra_body:
-      # reasoning_effort: "medium"
+      reasoning_effort: "high"
       provider:
         sort: "price"
         # only: ["Together", "DeepInfra", "Baseten", "Novita", "Relace", "Sail Research", "Wafer", "Reka"]

@@ -16,7 +16,7 @@ Medium. A staged, interactive review with a manual per-file check.
 ## Usage Guidelines
 
 - Load `SKILL.md` before starting.
-- Stay in `/ask` mode during the analysis.
+- Stay in `/ask` mode during the analysis, switching to `/code` only to run the approved health tools and save the report.
 - Add only the source files under review, not the whole repository.
 - Answer each `[STOP]` gate before moving on.
 
@@ -44,7 +44,7 @@ Medium. A staged, interactive review with a manual per-file check.
 
 ## Version
 
-- Current Version: 1.1.2
+- Current Version: 1.1.4
 - Last Updated: 2026-12-03
 - Stability: Experimental
 
@@ -62,7 +62,8 @@ Use this prompt when you need to perform a health check on your source code, ide
 
 ### Commands
 
-- `#analyze-health`: Starts or resumes the codebase health analysis workflow.
+- `$code-analysis-health`: Starts or resumes the codebase health analysis workflow.
+- `#analyze-health`: Internal shorthand for the same workflow.
 
 ### Workflow
 
