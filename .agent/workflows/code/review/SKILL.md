@@ -42,12 +42,16 @@ Bracketed items inside quoted output templates (e.g., `[file]`, `[convention fil
 - The user may select “all”. Implement all presented improvements, not a subset.
 - Never ask for a convention the user has confirmed is loaded this session; apply it directly (see STEP 2).
 
-[STEP 1] First, check for these essential items in the available project context:
+## Workflow Overview
+
+### [STEP 1] Context Verification
+
+First, check for these essential items in the available project context:
 1. The review scope: a path from `$code-review [path]`, or the whole project repository when none is given
 2. Optional coding convention file or explicit convention instructions
 
 Present findings exactly like this:
-```
+```text
 I have found in the context:
 ✓ Review scope: [scope]
 ✓ Coding conventions: [convention file or "none provided"]
@@ -55,7 +59,9 @@ I have found in the context:
 
 [STOP - If any required items are missing, list them and wait for user to provide them]
 
-[STEP 2] Determine the coding conventions to apply, in this order:
+### [STEP 2] Coding Conventions
+
+Determine the coding conventions to apply, in this order:
 
 1. Ask the user: "Is a conventions file from `.agent/specs/`
    (or its `references/` directory) currently loaded in your context?
@@ -78,7 +84,9 @@ I have found in the context:
 - If they point to a file, read that file and use it as review criteria.
 - If they answer no, use the following default review criteria: readability, error handling, security, performance, and maintainability.
 
-[STEP 3] Read the files in scope: `{scope}`. For a whole-repository scope, start with the highest-risk files and list the files you read.
+### [STEP 3] Review the Code
+
+Read the files in scope: `{scope}`. For a whole-repository scope, start with the highest-risk files and list the files you read.
 
 Before reviewing, ask the user to load `.agent/workflows/code/review/references/checklist.md` and `.agent/workflows/code/review/references/blocker-gate.md` with `/read-only` if not already in context.
 
@@ -92,7 +100,8 @@ condensing the file to repo-specific rules, easily-got-wrong details, and
 exact syntax; omitting general guidance is expected, since the AI supplies
 it from built-in knowledge.
 
-[STEP 3A] Security Pass
+### [STEP 3A] Security Pass
+
 Run this pass when the scope touches authentication, input handling, file
 access, secrets, dependencies, or configuration. For a whole-repository
 scope, run it on the files that touch those areas. Otherwise say
@@ -119,7 +128,9 @@ Example:
 
 Reply with the number(s) to implement, or 'all'."
 
-[STEP 4] After the user selects improvements, confirm the exact list before switching to code mode. Say:
+### [STEP 4] Confirm Improvements
+
+After the user selects improvements, confirm the exact list before switching to code mode. Say:
 "Here are the selected improvements I will implement:
 - <Improvement A>
 - <Improvement B>
@@ -133,7 +144,9 @@ After confirmation, ask the user to run:
 
 [STOP] Wait for confirmation that the user has run the command.
 
-[STEP 5] After the user confirms code mode, implement the confirmed improvements in the files they affect, within the agreed scope.
+### [STEP 5] Implement and Validate
+
+After the user confirms code mode, implement the confirmed improvements in the files they affect, within the agreed scope.
 
 Then validate the changes:
 1. Review each edited file for syntax and formatting errors.
@@ -148,6 +161,12 @@ Present final status and say EXACTLY:
 To continue:
 1. Manually verify the changes by reviewing the updated file and running any relevant checks.
 2. Use `$code-review [path]` again to start another review if needed."
+
+## Decision Defaults
+
+- **Scope:** With no path given, review the whole repository ranked by risk, highest-risk files first.
+- **Conventions:** When a routing-table reference applies and is loaded, use it as review criteria; otherwise apply the default criteria (readability, error handling, security, performance, maintainability).
+- **Findings selection:** If the user is unsure, recommend fixing `[BLOCKING]` findings first, then high-value informational items.
 
 CRITICAL Rules:
 1. Never edit any file during the review phase or before the user confirms code mode.

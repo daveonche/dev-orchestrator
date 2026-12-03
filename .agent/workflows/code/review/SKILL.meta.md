@@ -77,7 +77,7 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 ## Version
 
-- Current Version: 1.2.2
+- Current Version: 1.2.3
 - Last Updated: 2026-12-03
 - Stability: Experimental
 
