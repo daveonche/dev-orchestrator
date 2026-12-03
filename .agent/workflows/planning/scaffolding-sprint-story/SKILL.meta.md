@@ -69,13 +69,16 @@
   when needed to conserve context.
 - Keep workflow steps, story categories, and the story template
   authoritative in SKILL.md and `references/`. Do not duplicate them here.
+- Inline gotchas and CRITICAL rules moved to `references/gotchas.md` and
+  `references/rules.md` (loaded on demand); SKILL.md keeps pointer
+  sections.
 - The sentinel line `<!-- sentinel: planning/scaffolding-sprint-story -->`
   must remain the final content line of SKILL.md; the orchestrator quotes
   it to detect truncated loads.
 
 ## Version
 
-- Current Version: 1.3.0
+- Current Version: 1.3.1
 - Last Updated: 2026-12-03
 - Stability: Experimental
 

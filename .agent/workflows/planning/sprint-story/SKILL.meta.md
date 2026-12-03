@@ -76,11 +76,14 @@
 
 - Source: inspect-before-asking probe distilled from upstream gstack skills
   (plan-tune, spec), gstack VERSION 1.106.5.0.
+- Inline gotchas moved to `references/gotchas.md` (loaded on demand);
+  SKILL.md keeps a pointer section. This pack has no CRITICAL rules
+  section.
 - The sentinel line `<!-- sentinel: planning/sprint-story -->` must remain
   the final content line of SKILL.md.
 
 ## Version
 
-- Current Version: 1.4.0
+- Current Version: 1.4.1
 - Last Updated: 2026-12-03
 - Stability: Experimental

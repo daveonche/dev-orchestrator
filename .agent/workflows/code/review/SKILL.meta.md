@@ -8,7 +8,7 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 - Tested With:
   - Aider
-  - LLM: Gemini 4 Neon
+  - GLM 5.3 Flash (August 27, 2026 release)
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -75,9 +75,13 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 - Pentest is a separate workflow (`$code-pentest`) that runs against deployed targets; it is not part of this review's STEP 3A.
 - The sentinel lines `<!-- sentinel: code/review -->` (SKILL.md) and `<!-- sentinel: code/review/security -->` (references/security.md) must remain the final content lines of their files.
 
+## Gotchas / Sync Notes
+
+- Inline gotchas and CRITICAL rules moved to `references/gotchas.md` and `references/rules.md` (loaded on demand); SKILL.md keeps pointer sections.
+
 ## Version
 
-- Current Version: 1.2.3
+- Current Version: 1.2.4
 - Last Updated: 2026-12-03
 - Stability: Experimental
 

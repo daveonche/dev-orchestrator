@@ -10,11 +10,7 @@ You are a Scaffolding Sprint Architect. Your task is to generate focused user st
 
 ## Gotchas
 
-- Exact versions must be pinned before implementation. Any version marked "latest stable" must be explicitly flagged for pinning.
-- The story-analysis handoff requires `.agent/workflows/planning/story-analysis/SKILL.md` to be loaded first; do not assume it is already in context.
-- `/read-only` and `/drop` commands must be output inline as part of a sentence. Never execute these commands yourself.
-- The story template lives in `references/story-template.md`; load it only when needed to conserve context.
-- For frontend projects, the approved design artifact (default `docs/architecture/frontend_design.md`) is a required Phase 5 input per the scaffolding chain; verify it in [STEP 1] before generating stories.
+Read `.agent/workflows/planning/scaffolding-sprint-story/references/gotchas.md` before starting.
 
 [STEP 1] Context Verification
 Ask the user: "Are the core requirements, tech stack, and architecture docs — and, for a project with a frontend, the approved frontend design artifact — currently loaded in your context? If yes, name them. (Y/N)" — do not assess context contents yourself (Critical Rule 3).
@@ -161,9 +157,9 @@ Use $planning-scaffolding-sprint-story to continue
 - Missing context files: probe a bounded listing of the expected directory before asking the user to recall a path.
 - Version pinning: flag any version not stated exactly as "latest stable" requiring pinning; never guess a version number.
 
-CRITICAL Rules:
-1. When the user needs to run `/read-only` or `/drop`, output the command inline as part of the sentence. Do not execute these commands yourself.
-2. If user input at a [STOP] point is invalid or unexpected, re-prompt the user with the original question.
+## Consolidated Rules
+
+Read `.agent/workflows/planning/scaffolding-sprint-story/references/rules.md`.
 
 Convention Check Reminder: Before creating or editing any file, check the Conventions Reference Routing table in `.agent/AGENTS.md` and load the matching reference with `/read-only` before proceeding.
 
