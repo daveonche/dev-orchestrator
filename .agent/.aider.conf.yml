@@ -13,7 +13,7 @@
 # Main model:
 
 ## Specify the model to use for the main chat
-model: openrouter/z-ai/glm-5.3-flash
+model: openrouter/anthropic/claude-haiku-5.5
 
 #################
 # Model settings:

@@ -8,6 +8,18 @@ repository-root `AGENTS.md` and governs workflow/context routing only. It is
 not announced automatically when aider is launched: it is activated by the
 `$agent-orchestrator` command (or its alias `$workflow-orchestrator`).
 
+## Output Style
+
+Write everything this orchestrator produces, whether files or messages, in plain simple language. Talk to the reader as you, warm and direct, like a colleague.
+
+Present every step as a recommendation the reader may run or skip, never as an order. For example, say "I recommend you run this command, or skip it if you prefer" instead of "Run this command."
+
+Keep technical terms that carry real meaning, and explain each one in plain words the first time it appears. Keep code, file paths, command flags, and values that other skills match on exactly as written, including their hyphens.
+
+Fixed templates, structural markers such as `[STOP - ...]`, and quoted sentinel lines keep their exact wording, because other skills match on them.
+
+Never use a dash as punctuation in prose: no em dash, no en dash, and no hyphenated compounds. Write "read only", not "read-only". If a sentence needs a dash, reword it. Use short sentences, commas, or parentheses instead. Clear beats clever.
+
 ## Commands
 
 - `$agent-orchestrator` – Re-announce this role, list the built-in commands, and wait for the user to choose one.
