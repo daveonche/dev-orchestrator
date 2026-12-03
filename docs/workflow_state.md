@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-03
 
-- Next: Batch 6 — select next workflow/spec batch for upstream skill review.
+- Next: Batch 7 — select next workflow/spec batch for upstream skill review.
 - Command: $agent-orchestrator
-- Last completed: Batch 5 complete: polished `.agent/workflows/code/review/SKILL.md` (Workflow Overview `### [STEP n]` headings, Decision Defaults, `text` fence tag) and bumped `SKILL.meta.md` to 1.2.3.
+- Last completed: Batch 6 complete: aligned `.agent/workflows/code/pentest/` (`SKILL.md` Workflow Overview `### [STEP n]` headings and `## Gotchas`, `SKILL.meta.md` 1.1.1 standard sections, closed `templates.md` finding-record fence).
 - Reload to resume: .agent/specs/references/workflow-pack-standard.md docs/workflow_state.md
 
 
