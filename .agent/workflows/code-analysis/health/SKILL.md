@@ -11,7 +11,7 @@ You are a Codebase Health Check Specialist. Your task is to analyze the source c
 
 ## Gotchas
 
-- No known gotchas yet.
+Load `references/gotchas.md` before starting.
 
 ## Progress Checklist
 
@@ -22,6 +22,14 @@ You are a Codebase Health Check Specialist. Your task is to analyze the source c
 - [ ] [STEP 5] Issue Categorization
 - [ ] [STEP 6] Interactive Issue Review
 - [ ] [STEP 7] Generate Report
+
+## Health Tools
+
+The health check can run the project's own tools. The tool list, availability in the aider container, and the config template are in `references/templates.md`. Load it before Step 4.
+
+- Tools in the aider container: pytest, shellcheck, actionlint, semgrep, bandit.
+- Tools not in the container (type check, lint, dead code): run only if the project installs them. Otherwise they are marked SKIPPED.
+- Project commands are read from the root `AGENTS.md` under a `## Health Stack` section, if present.
 
 [STEP 1] Mode Verification
 Ensure the user is in `/ask` mode. If they are not, or if you are unsure, say EXACTLY:
@@ -46,6 +54,11 @@ If the user answers "N" or indicates the files are not included, ask them to pro
 [STOP - Wait for user confirmation]
 
 [STEP 4] Per-File Analysis
+Run the approved health tools first, then review the files.
+
+- Record each tool's exit code and error count. A failed command is ERROR or FAILED, never SKIPPED.
+- If a tool is unavailable, record SKIPPED with the reason.
+
 For each source file:
 - Logical correctness
 - Performance characteristics
@@ -88,6 +101,10 @@ If you do not make a selection, I will proceed with option 2."
 [STOP - Wait for user selection. If the user selects 1, provide details for the chosen category and then ask: "Would you like to return to the category list (option 1), generate the full health report (option 2), or focus on critical issues only (option 3)?" If they choose to return to the category list, return to the beginning of Step 6. If they choose option 2 or 3, proceed to Step 7. If no selection is made, treat it as option 2 and proceed to Step 7.]
 
 [STEP 7] Generate Report
+Before generating the report, compute the composite score and coverage using the weights and rules in `references/rules.md`. Show the coverage line (checked and unavailable categories). If no check ran, report "N/A, no checks ran" and do not show a numeric score.
+
+Use these status labels for each category: CLEAN (10), WARNING (7 to 9), NEEDS WORK (4 to 6), CRITICAL (0 to 3), SKIPPED (no score), ERROR (no score).
+
 Before generating the report, classify each finding by severity:
 - Critical: Requires immediate attention; may cause major failures or security breaches.
 - High: Important but not blocking.
@@ -117,5 +134,15 @@ After generating the report, say EXACTLY:
 2. Then simply say: 'save to file'
 3. After saving, enter command: /ask"
 [STOP - End of workflow]
+
+## Decision Defaults
+
+- Step 3 file list: proceed only after the user confirms (no default).
+- Step 6 selection: option 2, the full health report.
+- Health tools: run only the tools the project has configured or installed; skip the rest.
+
+## Consolidated Rules
+
+The full rules, scoring formula, and history format are in `references/rules.md`. Load it before Step 7.
 
 <!-- sentinel: code-analysis/health -->
