@@ -56,6 +56,8 @@
 
 ## Gotchas / Sync Notes
 
+- Source: inspect-before-asking probe distilled from upstream gstack skills
+  (plan-tune, spec), gstack VERSION 1.106.5.0.
 - Exact versions must be pinned before implementation; any version marked
   "latest stable" must be explicitly flagged for pinning.
 - The story-analysis handoff requires
@@ -73,8 +75,8 @@
 
 ## Version
 
-- Current Version: 1.2.1
-- Last Updated: 2026-09-26
+- Current Version: 1.3.0
+- Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Purpose

@@ -292,6 +292,13 @@ Use #modify-vision to modify existing vision statement
 
 Note: Progress is reconstructed from the current conversation and may be incomplete if context has been cleared.
 
+## Decision Defaults
+
+- Vision save path: default to `docs/vision/project_vision.md` unless the user specifies a custom path in Step 8.
+- Input menus: default to the user providing their own input; show the example only when the user chooses it.
+- Overwrite conflict: when the target file exists, ask whether to overwrite or choose a new filename; never overwrite silently.
+- Requirements grounding: when no requirements document is loaded, ground the vision in the user's answers rather than generic assumptions.
+
 ## CRITICAL Rules
 
 1. Always wait for explicit mode confirmation before proceeding

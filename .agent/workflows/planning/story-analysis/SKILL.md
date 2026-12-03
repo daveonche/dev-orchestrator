@@ -141,6 +141,12 @@ The stages track this workflow's progress, NOT the generated implementation step
 6. saved     - Analysis written to file (Step 6)
 ```
 
+## Decision Defaults
+
+- Analysis save path: default to `docs/analysis/S<X.Y>-story-steps.md`; deviate only when the user explicitly provides a path in Step 6.
+- Mode: stay in `/ask` through Step 5; switch to `/code` only for the Step 6 save, then return to `/ask`.
+- Template fidelity: reproduce `references/story-template.md` exactly, with no additional formatting or commentary.
+
 CRITICAL Rules:
 
 1. Focus on WHAT functionality is needed in step descriptions

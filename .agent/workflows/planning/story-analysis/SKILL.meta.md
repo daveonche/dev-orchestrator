@@ -69,8 +69,8 @@
 
 ## Version
 
-- Current Version: 1.1.1
-- Last Updated: 2026-09-26
+- Current Version: 1.2.0
+- Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Purpose

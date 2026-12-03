@@ -60,6 +60,8 @@
 
 ## Gotchas / Sync Notes
 
+- Source: inspect-before-asking probe distilled from upstream gstack skills
+  (plan-tune, spec), gstack VERSION 1.106.5.0.
 - Never classify a feature as Complete or Partially Implemented without at
   least one source-file citation; features with no source evidence must be
   classified Not Yet Implemented.
@@ -83,8 +85,8 @@
 
 ## Version
 
-- Current Version: 1.3.0
-- Last Updated: 2026-10-24
+- Current Version: 1.4.0
+- Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Purpose

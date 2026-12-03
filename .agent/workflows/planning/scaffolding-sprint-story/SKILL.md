@@ -31,7 +31,7 @@ I have found in the context:
 Fill ✓/✗ only from files the user named or that were added this session — never from transcript recall (Critical Rule 3). If any item is missing or unclear, ask the user to provide the path.
 
 [STOP - If any items are missing:
-- If the user says a missing file exists in the repository but is not loaded in context, ask them to add it using `/read-only` and then resume.
+- If the user says a missing file exists in the repository but is not loaded in context, first emit a bounded listing of its expected directory (for example `git --no-pager ls-files docs/`) to locate the actual path, then ask them to add it using `/read-only` and resume. Never guess or invent the path.
 - If it does not exist yet, suggest the appropriate prompt to generate it (e.g., `$requirements-initial-project`, `$architecture-tech-stack`, `$architecture-design`, or `$architecture-frontend-design` for the frontend design artifact) and wait for the user to provide it.
 - For backend-only projects, skip the frontend design artifact line; no frontend artifact is required.]
 
@@ -154,6 +154,12 @@ Scaffolding Story Generation Progress:
 
 Use $planning-scaffolding-sprint-story to continue
 ```
+
+## Decision Defaults
+
+- Story save path: default to `docs/sprints/sprint_1_stories.md` unless the user specifies a custom directory and filename in Step 5.
+- Missing context files: probe a bounded listing of the expected directory before asking the user to recall a path.
+- Version pinning: flag any version not stated exactly as "latest stable" requiring pinning; never guess a version number.
 
 CRITICAL Rules:
 1. When the user needs to run `/read-only` or `/drop`, output the command inline as part of the sentence. Do not execute these commands yourself.

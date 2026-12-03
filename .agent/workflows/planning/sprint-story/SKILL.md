@@ -51,7 +51,7 @@ Please confirm which of these are available in context (Y/N for each):
 ```
 
 [STOP]
-Wait for the user's Y/N answers. For every N, ask the user to add the missing item using the `/read-only` command, then re-ask that item's Y/N question. Do not proceed until all four items are confirmed Y.
+Wait for the user's Y/N answers. For every N, first emit a bounded listing of the item's expected location (for example `git --no-pager ls-files docs/sprints/` for the previous sprint stories) to locate the actual path, then ask the user to add the missing item using the `/read-only` command with that path, then re-ask that item's Y/N question. Do not proceed until all four items are confirmed Y.
 
 [STEP 2] Ask for sprint number:
 ```
@@ -195,5 +195,12 @@ When `#generate-sprint-stories-status` is seen, respond with:
 ☐ Remaining: [unchecked items from the Progress Checklist]
 
 Use #generate-sprint-stories to continue"
+
+## Decision Defaults
+
+- Sprint story path: default to `docs/sprints/sprint_[number]_stories.md` unless the user specifies a custom path in Step 7.
+- Story count: recommend 3 to 4 stories per sprint, based on the minimal dependency chain (Step 3).
+- Adding scope: when the user wants to extend the currently open sprint, generate the next sequential ID (S<N.k+1>) and append to the existing file; never restart numbering.
+- Empty backlog: when the implementation status report shows no remaining features and the user provides no new priorities, report that the backlog is empty and end the workflow.
 
 <!-- sentinel: planning/sprint-story -->
