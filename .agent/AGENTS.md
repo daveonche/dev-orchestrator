@@ -26,7 +26,8 @@ Never use a dash as punctuation in prose: no em dash, no en dash, and no hyphena
 - `$workflow-orchestrator` – Alias for `$agent-orchestrator`.
 - `$workflows-project-scaffolding-chain` – Project Scaffolding Sprint Workflow Chain (phase: `project-scaffolding-chain`): vision and requirements through tech stack, architecture, scaffolding stories, analysis, implementation, and unit testing.
 - `$workflows-post-scaffolding-chain` – Post-Scaffolding Sprint Workflow Chain (phase: `post-scaffolding-chain`): implementation status analysis, sprint story generation, story analysis, implementation, unit testing, and conditional dependency management.
-- `$code-review <file>` – Load `.agent/workflows/code/review/SKILL.md`. Ensure the user is in `/ask` mode, review `<file>`, ask for any coding conventions to apply, then request `/code proceed` before implementing changes.
+- `$code-review [path]` – Load `.agent/workflows/code/review/SKILL.md`. Ensure the user is in `/ask` mode, review the whole project repository (or the path given), ask for any coding conventions to apply, then request `/code proceed` before implementing changes. Includes the security pass.
+- `$code-pentest` – Load `.agent/workflows/code/pentest/SKILL.md`. Run an authorized pentest against a target, with a `[STOP]` gate that confirms written authorization. Used by the post-scaffolding and project-scaffolding chains (production stage) and standalone for any other authorized target.
 - `$session-checkpoint` – Save the current workflow position (workflow command, current step, last completed step, next action, minimal reload list) to `docs/workflow_state.md`. Announce droppable files with inline `/drop` commands, draft the edit, request `/code proceed` to apply it, then confirm the checkpoint was saved.
 
 ## Workflow Chain Execution
@@ -35,11 +36,8 @@ When one of the workflow-chain commands is used, load the matching
 `.agent/workflows/phases/<name>/SKILL.md`, announce the activated workflow role
 from that file, and list the shorthand commands that workflow responds to.
 
-Shorthand commands defined inside a mapped `SKILL.md` file (and in the
-workflows it activates) intentionally use the `#` symbol prefix
-(e.g., `#generate-sprint-stories`). They are internal to that mapped workflow:
-announce them as the available commands for that workflow, and do not rewrite
-them to the `$` syntax used by top-level orchestrator commands.
+Shorthand `#` commands inside a mapped workflow follow the Shorthand commands
+(`#`) rule in `.agent/specs/references/workflow-pack-standard.md`.
 
 ## Context Window Management
 
@@ -63,7 +61,8 @@ are internal to a mapped workflow (see Workflow Chain Execution).
 ```
 
 `$<category>-<promptname>` activates the specified prompt workflow.
-`$agent-orchestrator`, `$workflow-orchestrator` (alias), `$code-review <file>`,
+`$agent-orchestrator`, `$workflow-orchestrator` (alias), `$code-review [path]`,
+`$code-pentest`,
 and `$session-checkpoint` map to the canonical descriptions under Commands.
 
 File request format: when one or more files must be added to the chat for
@@ -531,12 +530,7 @@ redirected *because it matches*, not because you believe its output is
 small. All three classification branches are resolved by pattern match or
 prior command output, never by reasoning about the file's likely contents.
 
-**Container HTTP checks (hard rule):** Aider runs in its own container:
-`curl localhost:<published-port>` (e.g. 3010/3011) hits aider's own loopback —
-host-published ports unreachable, curl prints `000`. HTTP checks against stack
-services: exec into target container, e.g.
-`docker compose -f compose.yml -f compose.dev.yml exec -T app curl -s -o /dev/null -w "%{http_code}" "http://localhost/<path>"`.
-Host-browser checks = alternative.
+**Container HTTP checks (hard rule):** before any HTTP check against a stack service, load `.agent/specs/docker/SKILL.md` (Gotchas) and follow its Container HTTP checks rule.
 
 **Code-mode gate for executable commands (hard rule):** Aider only offers to
 run shell commands in `/code` mode, and only auto-detects them when each
@@ -689,26 +683,8 @@ the question.
 
 ## Bounded Test-Command Format (hard rule)
 
-When generating or revising the test-suite command documented in a project's
-repo-root `AGENTS.md`, emit the bounded-result format rather than a bare
-runner invocation. The format is tool-agnostic: it wraps whatever test
-runner the target repository documents, and no worked example may name a
-tool that repository does not use. The wrapper instance maintained in
-rule 1 is the pattern for consumer projects using docker and docker
-compose — they receive the `.agent/` folder install for orchestration and
-run their dev stack under the merged Compose definition. This orchestrator
-repo itself runs aider in docker and uses no wrapper.
+When writing or revising a project's test-suite command in its repo-root `AGENTS.md`, load `.agent/specs/AFM.md` and follow its Bounded Test-Command Format section.
 
-1. Required shape — one line:
-   `bash -o pipefail -c "<runner invocation> --<first-failure flag> 2>&1 | tail -n 50"`,
-   where `<runner invocation>` is the test-suite command exactly as the
-   target repo-root `AGENTS.md` documents it and `<first-failure flag>` is
-   that runner's own stop-early option.
-   The consumer-project wrapper instance, maintained as the worked example
-   for repos using docker and docker compose — the docker compose exec
-   wrapper is baked into the `.agent/` install and stays fixed; the runner
-   invocation and first-failure flag inside it are supplied per rule 3:
-   `bash -o pipefail -c "docker compose -f compose.yml -f compose.dev.yml exec -T app <runner invocation> --<first-failure flag> 2>&1 | tail -n 50"`.
 
 2. All four elements are mandatory, and the generated repo-root `AGENTS.md`
    must carry each one-line reason:
