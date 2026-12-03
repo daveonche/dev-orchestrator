@@ -2,10 +2,10 @@
 
 ## Purpose
 
-This metadata file describes the ios spec pack entry (`SKILL.md`), a
-placeholder pending distillation. The delta conventions, role, detection
-steps, indexes, and load procedure live in `SKILL.md`; nothing here
-duplicates them.
+This metadata file describes the ios spec pack entry (`SKILL.md`), which
+indexes distilled iOS design review and real device QA rules. The delta
+conventions, role, detection steps, indexes, and load procedure live in
+`SKILL.md`; nothing here duplicates them.
 
 ## SDLC Phase
 
@@ -25,7 +25,7 @@ duplicates them.
 - Prerequisite: Project Framework Detection has identified iOS
 - Requires:
   - The pack entry `.agent/specs/ios/SKILL.md`
-  - No rule or reference files yet; `rules/` and `references/` are empty
+  - Rule files under `.agent/specs/ios/rules/` loaded on demand
 
 ## Prompt Characteristics
 
@@ -43,11 +43,16 @@ duplicates them.
 - Keep workflow instructions and indexes in `SKILL.md`; do not duplicate
   them here.
 
+## AI Assistant Compatibility
+
+- LLM: Gemini 4 Neon
+- Tested With: Aider
+
 ## Version
 
-- Current Version: 0.1.0
-- Last Updated: 2026-10-07
-- Stability: Placeholder
+- Current Version: 0.2.0
+- Last Updated: 2026-12-03
+- Stability: Active
 
 ## Sync / Validation Checklist
 

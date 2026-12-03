@@ -4,8 +4,8 @@ Delta conventions for projects building iOS applications in Swift. The
 assistant loads this file when iOS is the detected project framework; it
 records only what general iOS knowledge cannot supply.
 
-**Source:** no distilled source yet — this pack is a placeholder pending
-distillation.
+**Source:** distilled from upstream `gstack` iOS skills
+(`ios-design-review`, `ios-qa`, `ios-fix`, `ios-clean`).
 
 **Scope:** delta guidance only — local deviations, project constraints, and
 pointers into this pack. General iOS practices and API knowledge are
@@ -32,9 +32,10 @@ general iOS knowledge; project deltas recorded here take precedence.
 
 ## Rules index
 
-No distilled rule files yet — `rules/` is empty. Continue on general iOS
-knowledge and flag the gap rather than guessing project-specific details.
-Rule files land here as distillation completes.
+- `rules/design-review-rubric.md` — 10 dimension visual and
+  accessibility audit rubric for iOS screens.
+- `rules/device-qa-and-release-safety.md` — real device reproduction,
+  Release build isolation, and iOS 26 testing limits.
 
 ## References index
 
@@ -48,10 +49,10 @@ No Swift language pack is distilled yet; rely on general Swift knowledge.
 
 ## Gotchas
 
-- This pack is a placeholder: do not treat its emptiness as a gap to fill
-  with general iOS practices, API references, or tutorials.
 - Do not add general iOS practices, API references, or tutorials; the
   assistant already knows them.
+- Do not import tool specific daemon commands into this pack; keep rules
+  portable across iOS projects.
 - Version-specific guidance belongs in `references/`, never in per-version
   copies of this file.
 

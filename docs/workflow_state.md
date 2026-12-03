@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-03
 
-- Next: Batch 3 — review `.agent/specs/ios/SKILL.md` against `gstack/ios-*` skills (`ios-clean`, `ios-design-review`, `ios-fix`, `ios-sync`, `ios-qa`); Batch 4 (`architecture/design`) follows.
+- Next: Batch 4 — review `architecture/design` workflow against upstream skills.
 - Command: $agent-orchestrator
-- Last completed: Batch 2 complete: refined `code/review` (1.2.2) with `blocker-gate.md` and `checklist.md` (all `gstack/review` specialists), wired `$code-review [path]` and `$code-pentest` into both chains (1.10.1, 1.8.1); pytest OK.
-- Reload to resume: .agent/specs/ios/SKILL.md .agent/specs/references/spec-pack-standard.md docs/workflow_state.md
+- Last completed: Batch 3 complete: distilled `design-review-rubric.md` and `device-qa-and-release-safety.md` into `.agent/specs/ios/rules/`, updated `SKILL.md` and `SKILL.meta.md` (0.2.0).
+- Reload to resume: .agent/specs/references/workflow-pack-standard.md docs/workflow_state.md
 
 
