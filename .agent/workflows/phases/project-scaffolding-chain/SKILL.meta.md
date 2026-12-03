@@ -4,8 +4,7 @@
 
 - Tested With:
   - Aider
-  - Implementation Prompt: GLM 5.3 Flash (August 27, 2026 release)
-  - Other Workflow Prompts: GLM 5.3 Flash (August 27, 2026 release)
+  - LLM: Gemini 4 Neon
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -58,8 +57,8 @@
 
 ## Version
 
-- Current Version: 1.8.0
-- Last Updated: 2026-10-05
+- Current Version: 1.8.1
+- Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Purpose

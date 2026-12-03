@@ -80,8 +80,9 @@ I have found in the context:
 
 [STEP 3] Read the files in scope: `{scope}`. For a whole-repository scope, start with the highest-risk files and list the files you read.
 
-Then review the code against the agreed conventions and best practices.
-Provide concise issues, risks, and suggested improvements.
+Before reviewing, ask the user to load `.agent/workflows/code/review/references/checklist.md` and `.agent/workflows/code/review/references/blocker-gate.md` with `/read-only` if not already in context.
+
+Then review the code against the agreed conventions, the checklist, and the blocker gate. Merge duplicate hits that share one root cause (`primary:line (also: secondary:line)`). Before reporting, re-read each cited `path:line` on disk and drop any finding whose premise does not hold.
 
 Delta reference check for convention files: when a file in scope is a
 convention or reference file (e.g., under `.agent/specs/`),
@@ -102,6 +103,10 @@ scope, run it on the files that touch those areas. Otherwise say
    scope the user set. Report each finding in its output format.
 3. List Critical and High findings first, tagged `[BLOCKING]`, in the
    numbered options of STEP 3.
+
+If no issues are found after verification, say "No issues found in `{scope}`." with a one-line `Recommendation:` summary and end the review without entering code mode.
+
+Otherwise, close the findings list with one concrete `Recommendation: <action> because <specific finding or rationale>` line.
 
 [STOP] Present the improvements as numbered options and ask the user to select which ones to implement.
 
@@ -151,6 +156,6 @@ CRITICAL Rules:
 4. Keep the review within the scope the user set: the whole project repository by default, or the path given to `$code-review [path]`.
 5. Do not introduce new dependencies or make changes outside the agreed scope without stopping and asking first.
 6. If user input at a [STOP] point is invalid or unexpected, re-prompt the user with the original question.
-7. If the user asks to redirect to another workflow or command, follow the `workflows/AGENTS.md` orchestration rules.
+7. If the user asks to redirect to another workflow or command, follow the `.agent/AGENTS.md` orchestration rules.
 
 <!-- sentinel: code/review -->

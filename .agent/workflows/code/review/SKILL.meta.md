@@ -8,7 +8,7 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 - Tested With:
   - Aider
-  - LLM: Anthropic Claude Haiku 5.5
+  - LLM: Gemini 4 Neon
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -77,18 +77,20 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 ## Version
 
-- Current Version: 1.2.1
+- Current Version: 1.2.2
 - Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Integration Points
 
-- `workflows/AGENTS.md` shorthand orchestrator
-- `workflows/code/review/SKILL.md`
-- `workflows/code/implementation/SKILL.md`
-- `workflows/testing/unit-test/SKILL.md`
-- `workflows/code/review/references/security.md` (security pass, STEP 3A)
-- `workflows/code/pentest/SKILL.md` (separate; runs against deployed targets at the post-review phase)
+- `.agent/AGENTS.md` shorthand orchestrator
+- `.agent/workflows/code/review/SKILL.md`
+- `.agent/workflows/code/review/references/blocker-gate.md` (blocker gate, STEP 3)
+- `.agent/workflows/code/review/references/checklist.md` (structured checklist, STEP 3)
+- `.agent/workflows/code/review/references/security.md` (security pass, STEP 3A)
+- `.agent/workflows/code/implementation/SKILL.md`
+- `.agent/workflows/testing/unit-test/SKILL.md`
+- `.agent/workflows/code/pentest/SKILL.md` (separate; runs against deployed targets at the post-review phase)
 
 ## Success Metrics
 

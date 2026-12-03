@@ -554,9 +554,9 @@ demand at defined checkpoints rather than baked into the phases:
 
 | Skill | When to invoke |
 | --- | --- |
-| `$code-review <file>` | After each Phase 4A step, before its Phase 4B.1 unit test |
+| `$code-review [path]` | After each Phase 4A step (before Phase 4B.1) and at sprint close; includes the security pass for sensitive areas |
+| `$code-pentest` | On the deployed staging or production target after sprint close review, with written authorization |
 | `$ci-pipeline` | When designing or changing CI/CD workflows — continuous, per PR/merge, not release-bound |
-| `$code-security-audit [target]` | On the sprint branch diff before sprint close; shares the sprint-close session with Phase 4B.4 (`$testing-e2e-test`); its reproducer tests feed Phase 4B.1 |
 | `$deployment-release` | When a release is ready — after the sprint-close gates; produces the runbook and executes with rollback triggers |
 | `$monitoring-observability` | When establishing or overhauling the monitoring stack — always-on operations, not release-bound |
 | `$incident-response` | When an incident is active or a postmortem is due — on-demand operations, not release-bound |
