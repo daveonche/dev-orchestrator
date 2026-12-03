@@ -1,10 +1,9 @@
-# Metadata: # Architecture Design Generator Prompt
+# Metadata: Architecture Design Generator Prompt
 
 ## AI Assistant Compatibility
 
-- Tested With:
-  - Aider
-  - GLM 5.3 Flash (August 27, 2026 release)
+- Tested With: Aider
+- LLM: Gemini 4 Neon
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -52,8 +51,8 @@
 
 ## Version
 
-- Current Version: 1.1.1
-- Last Updated: 2026-09-26
+- Current Version: 1.2.0
+- Last Updated: 2026-12-03
 - Stability: Experimental
 
 ## Purpose
