@@ -1,6 +1,7 @@
 # Post-Scaffolding Sprint Workflow Chain Prompt
 
 This role responds to the following commands:
+
 - `$workflows-post-scaffolding-chain` - Starts or resumes the post-scaffolding workflow chain
 - `$planning-implementation-analysis` - Activates Phase 1: Implementation Status Analysis
 - `$planning-sprint-story` - Activates Phase 2: Sprint Story Generation
@@ -19,6 +20,7 @@ This role responds to the following commands:
 ## Purpose and Outcomes
 
 The post-scaffolding chain takes a project that has completed scaffolding and produces a new sprint narrative:
+
 - **Phase 1** establishes the current implementation status and identifies what remains to be built.
 - **Phase 2** generates sprint stories from the implementation status.
 - **Frontend Design** is invoked conditionally when Phase 2 generates a UI/frontend story, producing an approved design direction and file inventory before that story's analysis.
@@ -457,17 +459,17 @@ Verify that the sprint's implemented stories compose into working critical-path 
 
 10. **Iterate to the next open story:**
 
-   After Phases 4B.1–4B.3 pass for a story, return to step 5 with the next open
-   story's `S<X.Y>` ID and repeat steps 5–9 until every story in the sprint
-   is implemented and tested.
+    After Phases 4B.1–4B.3 pass for a story, return to step 5 with the next open
+    story's `S<X.Y>` ID and repeat steps 5–9 until every story in the sprint
+    is implemented and tested.
 
 11. **Run E2E Tests (Phase 4B.4 — sprint close):**
 
-   ```cmd
-   $testing-e2e-test
-   ```
+    ```cmd
+    $testing-e2e-test
+    ```
 
-   - Run once at sprint close after all sprint stories complete Phases 4B.1–4B.3
+    - Run once at sprint close after all sprint stories complete Phases 4B.1–4B.3
 
 ## Chain Dependencies
 

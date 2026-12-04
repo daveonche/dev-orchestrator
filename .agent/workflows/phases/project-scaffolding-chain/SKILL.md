@@ -1,6 +1,7 @@
 # Project Scaffolding Sprint Workflow Chain Prompt
 
 This role responds to the following commands:
+
 - `$workflows-project-scaffolding-chain` - Starts or resumes the project scaffolding workflow chain
 - `$planning-vision-statement` - Activates Phase 1: Vision Statement Generation
 - `$requirements-initial-project` - Activates Phase 2: Initial Project Requirements Management
@@ -433,36 +434,36 @@ Verify that the scaffolding sprint's implemented stories compose into working cr
 
 10. **Generate Unit Tests (Phase 7B.1):**
 
-   ```cmd
-   $testing-unit-test S<X.Y> [step-number]
-   ```
+    ```cmd
+    $testing-unit-test S<X.Y> [step-number]
+    ```
 
-   - Requires implemented code changes for the step
-   - Run after each implementation step; iterate steps 9–10 until all steps of `S<X.Y>` pass
+    - Requires implemented code changes for the step
+    - Run after each implementation step; iterate steps 9–10 until all steps of `S<X.Y>` pass
 
 11. **Generate Component Tests (Phase 7B.2 — conditional, UI stories):**
 
-   ```cmd
-   $testing-component-test S<X.Y>
-   ```
+    ```cmd
+    $testing-component-test S<X.Y>
+    ```
 
-   - Run once per UI/frontend story after all of its steps pass Phase 7B.1; skip for non-UI stories
+    - Run once per UI/frontend story after all of its steps pass Phase 7B.1; skip for non-UI stories
 
 12. **Generate Integration Tests (Phase 7B.3):**
 
-   ```cmd
-   $testing-integration-test S<X.Y>
-   ```
+    ```cmd
+    $testing-integration-test S<X.Y>
+    ```
 
-   - Run once per story after all of its steps pass Phase 7B.1 (and Phase 7B.2 for UI stories)
+    - Run once per story after all of its steps pass Phase 7B.1 (and Phase 7B.2 for UI stories)
 
 13. **Run E2E Tests (Phase 7B.4 — sprint close):**
 
-   ```cmd
-   $testing-e2e-test
-   ```
+    ```cmd
+    $testing-e2e-test
+    ```
 
-   - Run once at sprint close after all scaffolding sprint stories complete Phases 7B.1–7B.3
+    - Run once at sprint close after all scaffolding sprint stories complete Phases 7B.1–7B.3
 
 ## Chain Dependencies
 
