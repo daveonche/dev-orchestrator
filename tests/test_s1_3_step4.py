@@ -62,7 +62,10 @@ if [[ "${1:-}" == "ps" && -n "${DOCKER_STUB_PS_ROWS:-}" ]]; then
   printf '%s\\n' "$DOCKER_STUB_PS_ROWS"
 fi
 
-if [[ "${1:-}" == "run" && -n "${DOCKER_STUB_RUN_HOLD:-}" ]]; then
+if [[ "${1:-}" == "run" && -n "${DOCKER_STUB_RUN_HOLD:-}" && " $* " == *" --name "* ]]; then
+  # Only the named assistant run holds: the launcher's unnamed uid-home
+  # probe run must pass through, or it blocks the launcher before the
+  # real run starts and no named run is ever recorded.
   while [[ ! -f "$DOCKER_STUB_RUN_HOLD" ]]; do
     sleep 0.2
   done
