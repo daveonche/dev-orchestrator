@@ -130,7 +130,7 @@ Components baked into `.agent/Dockerfile.aider` Layers D7 and F–H for the
 | dirsearch | `0.5.0` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
 | wafw00f | `2.4.2` | exact, PyPI, isolated `/opt/pentest-venv` | Layer H |
 | retire | `6.1.1` (npm global) | exact | Layer D7 |
-| Strix skills (methodology) | commit `a1ccf777d80e812edf23fc8b82bdc17def6143ac` | vendored + adapted, see provenance (9 of 9 vendored) | `.agent/specs/pentest/references/strix-skills/` |
+| Strix skills (methodology) | commit `7995bcf9cd253c814e8044cc8f27d49b23397136` | vendored + adapted, see provenance (9 of 9 vendored) | `.agent/specs/pentest/references/strix-skills/` |
 
 Notes:
 
