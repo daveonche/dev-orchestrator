@@ -31,8 +31,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Uid the stat stub reports for the planted socket ("another local
-# user"); must differ from the uid the tests run as.
-FOREIGN_UID = 1001
+# user"); must differ from the uid the tests run as. When this suite
+# itself runs as uid 1001 (the CI runner user), 1002 stands in for the
+# foreign user instead.
+FOREIGN_UID = 1001 if os.getuid() != 1001 else 1002
 
 # python3 stub: records argv and whether SSH_AUTH_SOCK was exported,
 # then exits 0 so the launcher completes without the real assistant.

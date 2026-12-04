@@ -149,8 +149,12 @@ def test_launcher_forwards_arguments_unchanged_in_order(tmp_path: Path):
     result = run_chain(sandbox, stub_dir, args=["--debug", *user_args])
     assert result.returncode == 0, result.stderr
 
+    # The launcher's unnamed uid-home probe run carries no --name; select
+    # the named assistant run.
     run_inv = next(
-        inv for inv in stub_invocations(sandbox) if inv[0] == "run"
+        inv
+        for inv in stub_invocations(sandbox)
+        if inv[0] == "run" and "--name" in inv
     )
     # main() pops the leading debug flag and appends the rest verbatim after
     # all launcher-owned args, so the run argv must END with the user args

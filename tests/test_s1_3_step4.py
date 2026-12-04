@@ -152,8 +152,17 @@ def stub_invocations(sandbox: Path) -> list[list[str]]:
 
 
 def run_invocations(sandbox: Path) -> list[list[str]]:
-    """Return the recorded `docker run` argument vectors."""
-    return [inv for inv in stub_invocations(sandbox) if inv and inv[0] == "run"]
+    """Return the recorded named `docker run` argument vectors.
+
+    The launcher's one-shot uid-home probe run (`docker run --rm --user
+    <uid> --entrypoint /bin/sh ... -c "awk ..." /etc/passwd`) carries no
+    --name and is excluded, so callers see only real assistant runs.
+    """
+    return [
+        inv
+        for inv in stub_invocations(sandbox)
+        if inv and inv[0] == "run" and "--name" in inv
+    ]
 
 
 def container_name(invocation: list[str]) -> str:

@@ -129,7 +129,10 @@ def stub_invocations(sandbox: Path) -> list[list[str]]:
 
 
 def _last_run(invocations: list[list[str]]) -> list[str]:
-    return [inv for inv in invocations if inv[0] == "run"][-1]
+    # Named runs only: the launcher's uid-home probe run carries no --name.
+    return [
+        inv for inv in invocations if inv[0] == "run" and "--name" in inv
+    ][-1]
 
 
 def _values_after(invocation: list[str], flag: str) -> list[str]:
@@ -162,7 +165,12 @@ def test_container_name_deterministic_per_workspace_and_session(tmp_path):
     second = run_chain(sandbox, stub_dir, [])
     assert second.returncode == 0, second.stderr
 
-    runs = [inv for inv in stub_invocations(sandbox) if inv[0] == "run"]
+    # Named runs only: the launcher's uid-home probe run carries no --name.
+    runs = [
+        inv
+        for inv in stub_invocations(sandbox)
+        if inv[0] == "run" and "--name" in inv
+    ]
     assert len(runs) == 2
 
     name_1 = _container_name(runs[0])
@@ -192,7 +200,12 @@ def test_container_name_distinguishes_sessions(tmp_path):
     )
     assert second.returncode == 0, second.stderr
 
-    runs = [inv for inv in stub_invocations(sandbox) if inv[0] == "run"]
+    # Named runs only: the launcher's uid-home probe run carries no --name.
+    runs = [
+        inv
+        for inv in stub_invocations(sandbox)
+        if inv[0] == "run" and "--name" in inv
+    ]
     assert len(runs) == 2
 
     name_1 = _container_name(runs[0])
