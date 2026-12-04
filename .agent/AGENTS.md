@@ -636,6 +636,23 @@ and redraft from the fresh copy. Every failed edit makes aider emit its
 rules-bearing error text — the raw material for cross-session noise — so
 match-first drafting is noise reduction at the source.
 
+**Edit block first line rule (hard rule):** The first line of every SEARCH
+and REPLACE section for an existing file must not end with the target file's
+base name. Aider's `strip_quoted_wrapping` treats such a line as a quoted
+filename and strips it (`editblock_coder.py` line 351 at v0.86.2), the
+section empties, and the `res[0]` read on line 354 raises
+`IndexError: list index out of range`, which aborts every edit in the reply.
+When the line you need starts the section and ends with the file name (for
+example the state file's `Reload to resume` line), put an unchanged line
+above it so the risky line is not first. The empty SEARCH form stays allowed
+only for creating a new file; its path through this code is unverified, so
+capture the terminal traceback if a new file edit ever raises this error.
+The upstream fix is open as PR 5355 at aider 0.86.2; even after it merges,
+the strip still removes the line before the guard, so this rule stays
+necessary. Self-check before sending any edit block: read the first line of
+each SEARCH and REPLACE section and confirm it does not end with the target
+file's base name.
+
 **Incremental Emission (hard rule):** One SEARCH/REPLACE block's REPLACE
 section stays under ~30 lines. A larger insert is emitted as a chain of
 blocks, applied in order; each block's SEARCH anchors on the previous

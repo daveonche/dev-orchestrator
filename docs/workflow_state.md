@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-04
 
-- Next: add .agent/AGENTS.md for editing and .agent/specs/AFM.md read only, draft the SEARCH first-line rule, commit it; then resume the gstack check: /read-only the four target SKILL.md files, list the gstack review, health, design, and ios-* folders, compare each skill with its target.
+- Next: resume the gstack check: /read-only the four target SKILL.md files, list the gstack review, health, design, and ios-* SKILL.md files under tmp/upstream/gstack, then compare each gstack skill with its target.
 - Command: $agent-orchestrator
-- Last completed: root-caused the aider IndexError: a SEARCH first line ending with the target file's base name is stripped as a quoted filename (editblock_coder.py:351), the section empties, and res[0] at :354 raises; reproduced on the v0.86.2 clone; upstream fix open as PR 5355.
-- Reload to resume: .agent/AGENTS.md .agent/specs/AFM.md docs/workflow_state.md
+- Last completed: drafted the edit block first line rule into .agent/AGENTS.md (SEARCH-block hygiene section): a SEARCH or REPLACE first line ending with the target file base name trips strip_quoted_wrapping; rule requires an unchanged anchor line above such lines.
+- Reload to resume: .agent/workflows/architecture/design/SKILL.md .agent/workflows/code-analysis/health/SKILL.md .agent/workflows/code/review/SKILL.md .agent/specs/ios/SKILL.md docs/workflow_state.md
 
 

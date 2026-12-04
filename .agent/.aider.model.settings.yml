@@ -37,7 +37,7 @@
         data_collection: "deny"
 
 # Switch with /model Architect
-- name: openrouter/anthropic/gpt-6.1-terra
+- name: openrouter/openai/gpt-6.1-terra
   edit_format: diff
   extra_params:
     extra_body:
