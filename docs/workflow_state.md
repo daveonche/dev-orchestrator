@@ -2,8 +2,8 @@
 
 Last updated: 2026-12-04
 
-- Task: Fix CI test failures so `release auto` can run, then release.
-- Last completed: Fixed 4 more CI failures in tests/test_s1_3_step4.py: the docker stub's DOCKER_STUB_RUN_HOLD gate now requires --name, so the launcher's unnamed uid-home probe run passes through instead of blocking the launcher before the named assistant run starts; post-fix suite run completed with no failures.
-- Next: Run `release auto` (log-redirect form per AGENTS.md).
+- Task: None. The previous task (fix CI failures, then release) completed with v2.0.8 released.
+- Last completed: Released v2.0.8: release.sh --auto exited OK (bump committed, tagged, pushed to origin); git describe confirms tag v2.0.8.
+- Next: None. The user decided no next workflow to point to yet; name one to record its start command, or start a new task.
 
 
