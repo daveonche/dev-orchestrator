@@ -43,8 +43,9 @@ conventions, role, detection steps, indexes, and load procedure live in
   copies of the entry file.
 - Keep workflow instructions and indexes in `SKILL.md`; do not duplicate
   them here.
-- ios-sync distilled from upstream gstack VERSION 1.106.5.0; provenance
-  in `references/source-listing-1.106.5.0.json`.
+- Distilled from upstream gstack VERSION 1.107.0.0 (ios-design-review,
+  ios-qa, ios-fix, ios-clean, ios-sync); provenance in
+  `references/source-listing-1.107.0.0.json`.
 
 ## AI Assistant Compatibility
 
@@ -53,8 +54,8 @@ conventions, role, detection steps, indexes, and load procedure live in
 
 ## Version
 
-- Current Version: 0.3.0
-- Last Updated: 2026-12-03
+- Current Version: 0.3.1
+- Last Updated: 2026-12-04
 - Stability: Active
 
 ## Sync / Validation Checklist
