@@ -2,8 +2,8 @@
 
 Last updated: 2026-12-04
 
-- Task: None. The previous task (fix CI failures, then release) completed with v2.0.8 released.
-- Last completed: Released v2.0.8: release.sh --auto exited OK (bump committed, tagged, pushed to origin); git describe confirms tag v2.0.8.
-- Next: None. The user decided no next workflow to point to yet; name one to record its start command, or start a new task.
+- Task: Close the Critical Rule 3 context verification gap and enforce edit format conformity in .agent/AGENTS.md.
+- Last completed: Updated .agent/AGENTS.md: Critical Rule 3 now separates context membership from quote verification, STEP 2 and STEP 4 use quote scans, and a new edit format conformity rule requires exact in context SEARCH text and stops resending after a failed match; suite passed 399 tests in 74.57s.
+- Next: Commit the .agent/AGENTS.md changes and this state update.
 
 

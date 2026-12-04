@@ -407,7 +407,7 @@ Ensure the user is in `/ask` mode. If they are not, or if you are unsure, say EX
 [STOP - Do not proceed until user replies with "ready"]
 
 [STEP 2] Context Verification
-Ask the user: "Is the file `.agent/workflows/<category>/<promptname>/SKILL.md` currently loaded in your context? (Y/N)". The user answers this; do not attempt to determine context contents yourself.
+Determine the required files from the loaded SKILL.md and the current step. Read the copies already in context and confirm each required file with a verbatim quote of a distinctive line (heading, sentinel, or unique phrase) from it. Do not ask the user to name or confirm loaded files. If every required file is verified, proceed to [STEP 4]. If a required file is absent or was removed under Critical Rule 3, request it with `/read-only` per [STEP 3] and wait. Ask the user only when a required file is genuinely absent or when an edit needs approval.
 
 [STEP 3] File Loading (If NOT in context)
 Output a brief message indicating you are loading the prompt, and ask the user to add the file using the `/read-only` command, followed by a prompt to continue.
@@ -415,8 +415,8 @@ Example: "Loading [promptname] prompt. Please add the file to the chat using the
 
 [STOP - Do not proceed until user replies with "continue".]
 
-[STEP 4] File Management (If user confirmed it is loaded)
-If the user confirmed the file is loaded, ask the user whether to drop it or keep it loaded, then wait for the selection.
+[STEP 4] File Management (If the quote scan verified the file is in context)
+If the quote scan verified the file is in context, ask the user whether to drop it or keep it loaded, then wait for the selection.
 Example: "The [promptname] prompt is already in context. Please select an option to proceed:
 
 1. Drop the file and proceed to the next prompt
@@ -636,6 +636,30 @@ and redraft from the fresh copy. Every failed edit makes aider emit its
 rules-bearing error text — the raw material for cross-session noise — so
 match-first drafting is noise reduction at the source.
 
+**Edit format conformity (hard rule):** Before emitting any SEARCH/REPLACE
+block, check the exact text you are about to send. Do not check a draft
+built from memory:
+
+1. Structure: the block has the file path alone on its line, a fence of
+   four backticks, `<<<<<<< SEARCH`, `=======`, `>>>>>>> REPLACE`, and
+   the closing fence, in that order. If the structure is wrong, do not
+   emit the block.
+2. Verbatim SEARCH: for an existing file, every SEARCH line must be a
+   contiguous exact copy of lines in the file's in context copy, with the
+   same line breaks, spaces, and characters. If the file is not in
+   context, or its copy may be stale, request it before drafting. Never
+   draft a SEARCH section from memory, a chat rendering, or a previous
+   reply.
+3. One failed match stops resending: after aider reports
+   `SearchReplaceNoExactMatch`, do not send the block or a variant of it
+   again. Request the target file again, wait for the fresh copy, and
+   redraft the SEARCH section from that copy. Sending an unverified
+   SEARCH section again is a violation even when the replacement text is
+   correct.
+4. Final check before sending: for each block, confirm its SEARCH section
+   was copied from the in context file while drafting this reply. If you
+   cannot confirm it, do not emit the block.
+
 **Edit block first line rule (hard rule):** The first line of every SEARCH
 and REPLACE section for an existing file must not end with the target file's
 base name. Aider's `strip_quoted_wrapping` treats such a line as a quoted
@@ -793,7 +817,7 @@ out=$(date +%F); [ -n "$out" ] && printf '%s\n' "$out" || echo "EMPTY: date retu
 
 1. When the user needs to run `/read-only` or `/drop`, output the command inline as part of the sentence — embed the exact command in the sentence, never a paraphrase. Do not execute these commands yourself.
 2. Always wait for explicit user input at [STOP] points; if the input is invalid or unexpected, re-prompt with the original question.
-3. A file counts as in context only if the user has added it during this session. Never assert a file's presence, absence, or freshness from transcript recall. When unsure whether a file is loaded or current, request it — re-loading is cheap and idempotent. When a file's presence is disputed (by the user or by your own uncertainty), confirm it with a verbatim-quote scan: quote a distinctive line (first heading, sentinel, or a unique phrase) from the copy in context — a quote is evidence, an assertion is not.
+3. A file counts as in context only if the user added it during this session, or if it remained in context across `/clear`; after `/clear`, the new session counts the files already present as added. Only `/exit` and `/drop` remove files from context. Treat a `/drop` as effective only when the user confirms it ran. Never assert a file's presence, absence, or freshness from transcript recall. Read the copies already in context yourself and verify each required file by quoting a distinctive line (first heading, sentinel, or a unique phrase) from it. The quote verifies the copy's identity and content, not membership after a removal. If a required file is absent or was removed, request it with `/read-only`. Never ask the user to name or confirm loaded files. Loading a file again is cheap and idempotent.
 4. Never construct a file path that is not stated verbatim in a SKILL.md, a routing table, or the transcript. When a required file's location or name is unknown, do not guess it, infer it from sibling directories or similar file names, or ask the user to type, recall, or confirm a path — user recall is not a trusted source, and delegating the guess to the user is the same violation with the guess transferred. The listing command is the only permitted action: output a listing command for the user to run (e.g., `git --no-pager ls-files <directory>`) and treat the pasted output as the trusted list of actual paths before requesting any file from it. Self-check before every file request: every requested path must trace to a stated source (SKILL.md, routing table, transcript) or to pasted listing output; if any path does not, emit the listing command instead of the file request.
 5. Request files in the one-line format: a single space-separated
    `/read-only <path1> <path2>` command for files needed for reading only, and
