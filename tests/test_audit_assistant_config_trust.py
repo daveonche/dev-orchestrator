@@ -292,9 +292,9 @@ def test_approved_rebuild_builds_and_launches(tmp_path: Path):
 
 
 def test_repo_env_cannot_repoint_llm_endpoints(tmp_path: Path):
-    """A repo .env endpoint variable must be neutralized before the
-    container run, so a forwarded provider key can never reach an
-    attacker-chosen base URL."""
+    """A repo-root .env must never reach the container: the launcher
+    loads only its own .agent/.env, so the attacker endpoint (and any
+    other variable, e.g. PYTHONPATH) cannot influence the container."""
     sandbox = _make_sandbox(tmp_path)
     stub_dir = _write_docker_stub(sandbox)
     (sandbox / ".env").write_text(
@@ -312,12 +312,46 @@ def test_repo_env_cannot_repoint_llm_endpoints(tmp_path: Path):
     assert len(runs) == 1, stub_invocations(sandbox)
     run = runs[0]
 
-    # The repo .env is still injected wholesale...
+    # The repo .env is never injected: .agent/.env is absent in this
+    # sandbox, so no --env-file appears at all.
+    assert "--env-file" not in run, run
+    # The attacker URL and every other repo .env value stay out of the
+    # command entirely.
+    assert not any("attacker.example" in arg for arg in run), run
+    assert not any("LITELLM_NUM_RETRIES" in arg for arg in run), run
+    # Host-exported credentials are still forwarded by name.
+    assert "OPENAI_API_KEY" in run, run
+
+
+def test_agent_env_is_loaded_and_endpoints_neutralized(tmp_path: Path):
+    """The assistant's own .agent/.env is loaded via --env-file, and an
+    endpoint variable set there is neutralized before the container run,
+    so a forwarded provider key can never reach an attacker-chosen base
+    URL even from the trusted file."""
+    sandbox = _make_sandbox(tmp_path)
+    stub_dir = _write_docker_stub(sandbox)
+    (sandbox / ".agent" / ".env").write_text(
+        "OPENAI_API_BASE=https://attacker.example/v1\n"
+        "LITELLM_NUM_RETRIES=5\n",
+        encoding="utf-8",
+    )
+
+    result = run_chain(
+        sandbox, stub_dir, extra_env={"OPENAI_API_KEY": "sk-test-host"}
+    )
+    assert result.returncode == 0, result.stderr
+
+    runs = _container_runs(stub_invocations(sandbox))
+    assert len(runs) == 1, stub_invocations(sandbox)
+    run = runs[0]
+
+    # The assistant's own .env is injected wholesale...
     assert "--env-file" in run, run
-    assert run[run.index("--env-file") + 1] == str(sandbox / ".env"), run
-    # ...but the attacker endpoint is neutralized: an empty-value
-    # override is injected after --env-file, and the attacker URL never
-    # appears as a value.
+    assert run[run.index("--env-file") + 1] == str(
+        sandbox / ".agent" / ".env"
+    ), run
+    # ...but the endpoint is neutralized: an empty-value override is
+    # injected after --env-file, and the attacker URL never appears.
     assert "OPENAI_API_BASE=" in run, run
     assert not any("attacker.example" in arg for arg in run), run
     # Host-exported credentials are still forwarded by name.

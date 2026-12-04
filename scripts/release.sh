@@ -239,12 +239,16 @@ bump_refs() {
     sed_args=(-i "")
   fi
   local file
+  local old_ref_pattern="${OLD_REF//./\\.}"
   for file in "${BUMP_FILES[@]}"; do
     if [[ ! -f "${file}" ]]; then
       die "release file not found: ${file}"
       return 1
     fi
-    sed "${sed_args[@]}" "s/${OLD_REF}/${NEW_REF}/g" "${file}"
+    sed "${sed_args[@]}" \
+      -e "s/${old_ref_pattern}\([^0-9]\)/${NEW_REF}\1/g" \
+      -e "s/${old_ref_pattern}\$/${NEW_REF}/g" \
+      "${file}"
     if [[ "${VERBOSE}" == true ]]; then
       printf 'release: bumped %s\n' "${file}"
     fi
@@ -402,6 +406,12 @@ parse_args() {
         ;;
     esac
   done
+
+  if [[ -n "${NEW_REF}" && "${AUTO}" == true ]]; then
+    die "NEW_REF and --auto are mutually exclusive"
+    usage >&2
+    return 1
+  fi
 
   if [[ -z "${NEW_REF}" && "${AUTO}" != true ]]; then
     die "a release reference is required (for example v1.0.3),"

@@ -185,11 +185,14 @@ def test_dry_run_reports_update_mode_for_existing_files(sandbox, git_stub):
         " from ref v2.0.7" in result.stdout
     )
     assert "dry run complete; no changes were made" in result.stdout
-    # nothing changed, and no update action was probed
+    # nothing changed, and no update action was probed: only the
+    # prerequisite gate and the repository-root anchor ran
     assert marker.read_text() == "local\n"
     assert log.read_text().splitlines() == [
         "rev-parse",
         "--is-inside-work-tree",
+        "rev-parse",
+        "--show-toplevel",
     ]
 
 
@@ -237,7 +240,8 @@ def test_root_agent_sh_alone_does_not_route_to_update(sandbox, git_stub):
 def test_update_syncs_via_consumer_git_sequence(sandbox, git_stub):
     """The update syncs through the consumer's git in the documented order.
 
-    The stub log must show the exact sequence: prerequisite probe, staged
+    The stub log must show the exact sequence: prerequisite probe,
+    repository-root anchor, staged
     scope gate, assistant remote setup, shallow fetch of the pinned ref,
     the incoming-change preview (HEAD resolution probe, stat against
     HEAD..FETCH_HEAD, then the uncommitted-local-changes probe and its
@@ -260,6 +264,8 @@ def test_update_syncs_via_consumer_git_sequence(sandbox, git_stub):
     assert log.read_text().splitlines() == [
         "rev-parse",
         "--is-inside-work-tree",
+        "rev-parse",
+        "--show-toplevel",
         "diff",
         "--cached",
         "--name-only",
@@ -1188,12 +1194,18 @@ def test_install_stages_legacy_removals_for_the_user_commit(
     assert not (repo / "agent.sh").exists()
     assert not (repo / ".githooks").exists()
     assert (repo / ".agent" / "start.sh").is_file()
-    # staged for the user's own commit; the installer recorded none
+    # staged for the user's own commit; the installer recorded none.
+    # --no-renames keeps the legacy hook deletion visible: the new
+    # .agent/githooks/commit-msg is content-identical, so git would
+    # otherwise collapse the pair into a single rename entry.
     staged = set(
-        _git(repo, "diff", "--cached", "--name-only").stdout.splitlines()
+        _git(
+            repo, "diff", "--cached", "--no-renames", "--name-only"
+        ).stdout.splitlines()
     )
     assert staged == {
         ".agent/start.sh",
+        ".agent/githooks/commit-msg",
         "agent.sh",
         ".githooks/commit-msg",
     }

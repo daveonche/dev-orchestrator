@@ -111,10 +111,12 @@ def test_piped_execution_reaches_main(sandbox, git_stub):
     assert "installer: repository:" in result.stdout
     assert "installer: reference:" in result.stdout
     # main actually ran: the prerequisite probe hit the git stub first,
-    # then the install path cloned the pinned ref through the same stub
+    # then the repository-root anchor probed the work-tree top level,
+    # and the install path cloned the pinned ref through the same stub
     lines = log.read_text().splitlines()
     assert lines[:2] == ["rev-parse", "--is-inside-work-tree"]
-    assert lines[2] == "clone"
+    assert lines[2:4] == ["rev-parse", "--show-toplevel"]
+    assert lines[4] == "clone"
     assert "--branch" in lines and "v2.0.7" in lines
 
 
@@ -226,4 +228,12 @@ def test_prerequisite_probing_is_limited_to_git(sandbox, tmp_path):
 
     assert result.returncode == 0, result.stderr
     assert "installer: dry run complete" in result.stdout
-    assert log.read_text().splitlines() == ["rev-parse", "--is-inside-work-tree"]
+    # The gate and the repository-root anchor both probe git only: the
+    # work-tree check, then the show-toplevel anchor. No other command
+    # is looked up.
+    assert log.read_text().splitlines() == [
+        "rev-parse",
+        "--is-inside-work-tree",
+        "rev-parse",
+        "--show-toplevel",
+    ]

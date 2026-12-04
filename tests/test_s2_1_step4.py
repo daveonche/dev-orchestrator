@@ -175,9 +175,9 @@ def test_install_records_executable_and_immediately_runnable(
     """Requirements 1+2 on the install path: after the one-command
     install the entry script and the commit-msg hook carry the exec bit
     on disk (runnable with no further preparation — the hook inherited
-    from the release tree), and the entry script is recorded 100755 in
-    the consumer's git index (robust to core.fileMode=false). Install
-    mode never configures the gate: core.hooksPath stays untouched."""
+    from the release tree), and both are recorded 100755 in the
+    consumer's git index (robust to core.fileMode=false). Install mode
+    never configures the gate: core.hooksPath stays untouched."""
     stub_dir, _log = clone_stub
 
     result = run_installer(fresh_repo, stub_dir)
@@ -191,10 +191,13 @@ def test_install_records_executable_and_immediately_runnable(
         mode = script.stat().st_mode
         assert mode & stat.S_IXUSR, f"{path} is not executable on disk"
 
-    # recorded explicitly: 100755 in the index for the entry script, so
-    # the consumer's next commit preserves executability on any
-    # filesystem; the hook is not index-recorded on install
-    assert _index_modes(fresh_repo) == {".agent/start.sh": "100755"}
+    # recorded explicitly: 100755 in the index for the entry script and
+    # the commit-msg hook, so the consumer's next commit preserves
+    # executability on any filesystem
+    assert _index_modes(fresh_repo) == {
+        ".agent/start.sh": "100755",
+        ".agent/githooks/commit-msg": "100755",
+    }
     # install mode never configures the gate: core.hooksPath stays unset
     probe = subprocess.run(
         ["git", "config", "--get", "core.hooksPath"],

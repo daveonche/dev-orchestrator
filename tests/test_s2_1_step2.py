@@ -183,9 +183,9 @@ def test_places_commit_msg_hook_inside_assistant_dir(sandbox, git_stub):
 
     The emulated release ships .agent/githooks/commit-msg; placement
     copies it as part of the directory (executable on disk, mirroring
-    the release tree), records only the entry script in the index, and
-    issues no core.hooksPath calls — gate enablement is update-mode
-    scope.
+    the release tree), records the entry script and the hook in the
+    index, and issues no core.hooksPath calls — gate enablement is
+    update-mode scope.
     """
     stub_dir, log = git_stub
 
@@ -203,10 +203,12 @@ def test_places_commit_msg_hook_inside_assistant_dir(sandbox, git_stub):
     assert "commit message gate" not in result.stdout
     assert "config" not in log.read_text().splitlines()
 
-    # only the entry script's executability was recorded in the index
+    # the entry script's and the hook's executability were recorded in
+    # the index
     lines = log.read_text().splitlines()
-    assert lines.count("update-index") == 1
+    assert lines.count("update-index") == 2
     assert ".agent/start.sh" in lines
+    assert ".agent/githooks/commit-msg" in lines
 
 
 def test_install_never_touches_hooks_path_config(sandbox, git_stub):

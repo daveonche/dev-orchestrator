@@ -158,11 +158,18 @@ place_files() {
   cp -R "${TMP_CLONE}/.agent" .agent
   chmod +x .agent/start.sh
   # Record executability explicitly so the consumer's next commit stores
-  # 100755 for the entry script even with core.fileMode=false, and the
-  # script runs immediately after the install.
+  # 100755 for the entry script and the commit-msg hook even with
+  # core.fileMode=false, and both run immediately after the install.
   if ! git update-index --add --chmod=+x .agent/start.sh; then
     die "failed to record executability in the git index"
     return 1
+  fi
+  if [[ -f .agent/githooks/commit-msg ]]; then
+    chmod +x .agent/githooks/commit-msg
+    if ! git update-index --add --chmod=+x .agent/githooks/commit-msg; then
+      die "failed to record commit-msg hook executability in the index"
+      return 1
+    fi
   fi
   printf 'installer: placed .agent/ into the project root\n'
 }
@@ -534,6 +541,16 @@ main() {
   printf 'installer: reference: %s\n' "${REF}"
 
   check_prerequisites
+  # Anchor to the repository root so .agent/ is installed at the top level
+  # regardless of the invocation directory inside the work tree. The
+  # anchor applies only when rev-parse returns an existing directory, so
+  # a stubbed or unusual git answer never aborts the install; the
+  # previous cwd behavior is kept otherwise.
+  local repo_root
+  repo_root="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+  if [[ -n "${repo_root}" && -d "${repo_root}" ]]; then
+    cd "${repo_root}" || exit 1
+  fi
   trap cleanup EXIT
   detect_mode
 
