@@ -4,7 +4,7 @@
 
 - Tested With:
   - Aider
-  - LLM: GLM 5.3 Flash
+  - LLM: Claude Haiku 5.5
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -43,7 +43,7 @@
 ## Command Behavior
 
 - `$workflows-post-scaffolding-chain`: Starts or resumes the chain — presentation of the phase command table, phase selection, on-demand loading of the selected phase's SKILL.md, then a [STOP] waiting for the user to run a phase command.
-- Phase commands (`$planning-implementation-analysis`, `$planning-sprint-story`, `$architecture-frontend-design`, `$architecture-mobile-app-design`, `$planning-story-analysis S<X.Y>`, `$code-implementation S<X.Y> [step-number]`, `$testing-unit-test S<X.Y> [step-number]`, `$code-dependency-management`): activate the corresponding phase. The authoritative command table lives in SKILL.md.
+- Phase commands (`$planning-implementation-analysis`, `$planning-sprint-story`, `$architecture-frontend-design`, `$architecture-mobile-app-design`, `$planning-story-analysis S<X.Y>`, `$code-implementation S<X.Y> [step-number]`, `$testing-unit-test S<X.Y> [step-number]`, `$code-review [path]`, `$code-pentest`, `$code-dependency-management`): activate the corresponding phase. The authoritative command table lives in SKILL.md.
 
 ## Gotchas / Sync Notes
 
@@ -53,6 +53,8 @@
 - `$architecture-frontend-design` is conditional: activate it only when Phase 2 generated a UI/frontend story, before that story's Phase 3 analysis; in this chain it runs its planning steps only.
 - `$architecture-mobile-app-design` is conditional: activate it only when Phase 2 generated a mobile app story (or the tech stack includes a mobile app client), before that story's Phase 3 analysis; in this chain it runs its planning steps only.
 - `$code-dependency-management` is conditional: activate it only when a new dependency is identified during Phase 4A.
+- `$code-review` (Phase 4A.1) is conditional: activate it only for steps touching a sensitive area or on user request.
+- `$code-pentest` (Phase 4B.5) is conditional: activate it only at sprint close, with a deployed staging target and written authorization.
 - Load phase prompts on demand via their phase commands to avoid context overload.
 - Scope stays within the current sprint; later features are out of chain scope.
 - The phase sequence, Input/Output Chain, verification points, and chain best practices are authoritative in SKILL.md. Do not duplicate them here.
@@ -60,7 +62,7 @@
 
 ## Version
 
-- Current Version: 1.10.2
+- Current Version: 1.11.0
 - Last Updated: 2026-12-04
 - Stability: Experimental
 
