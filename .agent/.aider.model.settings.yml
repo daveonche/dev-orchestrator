@@ -17,7 +17,7 @@
   extra_params:
     extra_body:
       # Forces maximum brilliant thinking when invoked
-      reasoning_effort: "low"
+      # reasoning_effort: "xhigh"
       provider:
         sort: "price"
         # ignore: ["OpenInference", "InferenceNet"]
@@ -25,11 +25,11 @@
         data_collection: "deny"
 
 # Switch with /model Specialist
-- name: openrouter/openai/gpt-6.1-terra
+- name: openrouter/openai/gpt-6.2-sol
   edit_format: diff
   extra_params:
     extra_body:
-      reasoning_effort: "low"
+      # reasoning_effort: "low"
       provider:
         sort: "price"
         # only: ["Together", "DeepInfra", "Baseten", "Novita", "Relace", "Sail Research", "Wafer", "Reka"]
@@ -37,11 +37,11 @@
         data_collection: "deny"
 
 # Switch with /model Architect
-- name: openrouter/anthropic/claude-haiku-5.5
+- name: openrouter/anthropic/gpt-6.1-terra
   edit_format: diff
   extra_params:
     extra_body:
-      reasoning_effort: "high"
+      # reasoning_effort: "high"
       provider:
         sort: "price"
         # only: ["Together", "DeepInfra", "Baseten", "Novita", "Relace", "Sail Research", "Wafer", "Reka"]
