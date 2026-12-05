@@ -2,9 +2,9 @@
 
 Last updated: 2026-12-05
 
-- Task: Integrate every workflow skill into the phase chains as a conditional phase or .agent/AGENTS.md routing, per the classification approved in this session.
-- Last completed: chain integration applied and verified (both chains restructured, three ops metas reclassified, release line dropped, chain metas bumped; S1.7 suite and full suite green).
-- Next: rename plan Step 7 (GitHub rename, origin remote update, release) stays pending with you; the release ships the chain integration.
+- Task: close the rename plan (remove docs/plans/rename-to-orcha.md), fix the test output paste clip in both AGENTS.md files, then run release auto.
+- Last completed: rename plan closed (plan file removed, no tracked references to it, full suite 344 passed in 41.40s) and the GitHub rename done.
+- Next: apply the AGENTS.md paste clip fix (root Testing instructions bullet, .agent/AGENTS.md Bounded Test-Command Format rule), commit it, then release auto.
 - Reload to resume: docs/workflow_state.md.
 
 
