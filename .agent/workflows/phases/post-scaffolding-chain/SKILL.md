@@ -748,12 +748,18 @@ See `Input/Output Chain` above for the single source of phase dependencies and o
    - Verify the monitoring stack is established before or with the first release
 9. **Release Ready → Deployment & Release (Phase 4B.8, conditional)**
    - Verify the sprint close gates (Phases 4B.4, 4B.5) passed
+
 10. **Sprint End → Project README (Phase 4B.9, conditional)**
-   - Verify the sprint's documentation outputs are available
+
+    - Verify the sprint's documentation outputs are available
+
 11. **Incident Active → Incident Response (Phase 5, conditional)**
-   - Verify an incident is active or a postmortem is due
+
+    - Verify an incident is active or a postmortem is due
+
 12. **Onboarding → Project Onboarding (Phase 6, conditional)**
-   - Verify the chain has produced outputs to build the tutorial from
+
+    - Verify the chain has produced outputs to build the tutorial from
 
 ### Chain Break Prevention
 
