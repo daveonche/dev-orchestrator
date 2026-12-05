@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release automation for the AIAssistant assistant files.
+# Release automation for the Orcha (Orchestrator Agent) assistant files.
 #
 # Cuts a release in one command from a main checkout: verifies the
 # repository state, runs a clean-tree preflight of the project's test
@@ -16,9 +16,9 @@
 
 set -euo pipefail
 
-readonly DEFAULT_REPO_URL="https://github.com/daveonche/dev-orchestrator.git"
+readonly DEFAULT_REPO_URL="https://github.com/daveonche/orcha.git"
 readonly RAW_URL_HOST="https://raw.githubusercontent.com/daveonche"
-readonly RAW_URL_REPO="dev-orchestrator"
+readonly RAW_URL_REPO="orcha"
 readonly BUMP_FILES=(
   "scripts/install.sh"
   "README.md"
@@ -46,7 +46,7 @@ usage() {
   cat <<EOF
 Usage: release.sh [options] [NEW_REF]
 
-Cut a release of the AIAssistant assistant files from the current main
+Cut a release of the Orcha assistant files from the current main
 checkout. The pinned release reference is bumped across the enforced
 trio (scripts/install.sh DEFAULT_REF, README.md curl URLs,
 tests/test_s2_1_step5.py INSTALL_COMMAND), the S2.1 fixture suites,

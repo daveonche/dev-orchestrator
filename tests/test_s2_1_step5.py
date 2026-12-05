@@ -9,7 +9,7 @@ from pathlib import Path
 
 README = Path("README.md")
 INSTALL_COMMAND = (
-    "curl -fsSL https://raw.githubusercontent.com/daveonche/dev-orchestrator/"
+    "curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/"
     "v2.0.10/scripts/install.sh | bash"
 )
 
