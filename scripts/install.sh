@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Agentic AI Development-Workflow installer entry point (story S2.1, steps 1-4).
+# Orcha (Orchestrator Agent) installer entry point (story S2.1, steps 1-4).
 #
 # Retrieves this script with a single command from inside a project
 # repository, validates the documented host prerequisites (Bash and git),
@@ -20,12 +20,16 @@
 
 set -euo pipefail
 
-readonly DEFAULT_REPO_URL="https://github.com/daveonche/dev-orchestrator.git"
+readonly DEFAULT_REPO_URL="https://github.com/daveonche/orcha.git"
 readonly DEFAULT_REF="v2.0.10"
-# Known-legacy ai-assistant remote URL from before the repository rename
-# to dev-orchestrator. Matched exactly in update mode and rewritten to
+# Known-legacy ai-assistant remote URLs from before the repository
+# renames: ai_assistant.git (original name) and dev-orchestrator.git
+# (previous name). Matched exactly in update mode and rewritten to
 # DEFAULT_REPO_URL; every other mismatched URL stays untouched and fails.
-readonly LEGACY_REPO_URL="https://github.com/daveonche/ai_assistant.git"
+readonly LEGACY_REPO_URLS=(
+  "https://github.com/daveonche/ai_assistant.git"
+  "https://github.com/daveonche/dev-orchestrator.git"
+)
 # Known-legacy core.hooksPath value from before the hook relocation to
 # .agent/githooks. Matched exactly in update mode and rewritten to the
 # current location; every other pre-set value stays untouched.
@@ -57,7 +61,7 @@ usage() {
   cat <<EOF
 Usage: install.sh [options]
 
-Prepare the Agentic AI Development-Workflow installation in the
+Prepare the Orcha (Orchestrator Agent) installation in the
 current project repository. When .agent/ already exists, the run
 switches to update mode and refreshes the files through this
 repository's git as one reviewable, revertable commit.
@@ -83,8 +87,8 @@ existing value is left untouched with a warning. Unset anytime with:
   git config --unset core.hooksPath
 
 Examples:
-  curl -fsSL https://raw.githubusercontent.com/daveonche/dev-orchestrator/v2.0.10/scripts/install.sh | bash
-  curl -fsSL https://raw.githubusercontent.com/daveonche/dev-orchestrator/v2.0.10/scripts/install.sh | bash -s -- --ref v1.0.0
+  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.10/scripts/install.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/daveonche/orcha/v2.0.10/scripts/install.sh | bash -s -- --ref v1.0.0
   ./scripts/install.sh --dry-run
   ./scripts/install.sh --ref v1.0.0 --debug
 EOF
@@ -247,25 +251,27 @@ check_staged_scope() {
   done < <(git diff --cached --name-only)
 }
 
-# Globals: REPO_URL, LEGACY_REPO_URL (read)
+# Globals: REPO_URL, LEGACY_REPO_URLS (read)
 # Arguments: None
 # Outputs: Progress to STDOUT; error messages to STDERR
 # Returns: 0 when the ai-assistant remote is available, 1 otherwise
 ensure_assistant_remote() {
-  local existing_url
+  local existing_url legacy_url
   if existing_url="$(git remote get-url ai-assistant 2>/dev/null)"; then
     if [[ "${existing_url}" == "${REPO_URL}" ]]; then
       return 0
     fi
-    if [[ "${existing_url}" == "${LEGACY_REPO_URL}" ]]; then
-      if ! git remote set-url ai-assistant "${REPO_URL}"; then
-        die "failed to migrate the legacy ai-assistant remote URL"
-        return 1
+    for legacy_url in "${LEGACY_REPO_URLS[@]}"; do
+      if [[ "${existing_url}" == "${legacy_url}" ]]; then
+        if ! git remote set-url ai-assistant "${REPO_URL}"; then
+          die "failed to migrate the legacy ai-assistant remote URL"
+          return 1
+        fi
+        printf 'installer: migrated legacy remote URL %s to %s\n' \
+          "${legacy_url}" "${REPO_URL}"
+        return 0
       fi
-      printf 'installer: migrated legacy remote URL %s to %s\n' \
-        "${LEGACY_REPO_URL}" "${REPO_URL}"
-      return 0
-    fi
+    done
     die "remote 'ai-assistant' exists but points to ${existing_url};"
     die "expected ${REPO_URL}"
     return 1
