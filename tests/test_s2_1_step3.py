@@ -275,7 +275,7 @@ def test_update_syncs_via_consumer_git_sequence(sandbox, git_stub):
         "remote",
         "add",
         "ai-assistant",
-        "https://github.com/daveonche/dev-orchestrator.git",
+        "https://github.com/daveonche/orcha.git",
         "fetch",
         "--quiet",
         "--depth",
@@ -371,7 +371,7 @@ def test_update_migrates_legacy_remote_url(sandbox, git_stub):
     assert (
         "migrated legacy remote URL"
         " https://github.com/daveonche/ai_assistant.git to"
-        " https://github.com/daveonche/dev-orchestrator.git"
+        " https://github.com/daveonche/orcha.git"
     ) in result.stdout
 
     lines = log.read_text().splitlines()
@@ -382,7 +382,43 @@ def test_update_migrates_legacy_remote_url(sandbox, git_stub):
         "remote",
         "set-url",
         "ai-assistant",
-        "https://github.com/daveonche/dev-orchestrator.git",
+        "https://github.com/daveonche/orcha.git",
+    ]
+    assert "add" not in lines
+    # the update proceeded past the remote check to the refresh commit
+    assert "commit" in lines
+
+
+def test_update_migrates_previous_rename_remote_url(sandbox, git_stub):
+    """An ai-assistant remote pointing at the previous rename URL
+    (dev-orchestrator.git) is migrated to the canonical URL too."""
+    stub_dir, log = git_stub
+
+    (sandbox / ".agent").mkdir()
+    result = run_installer(
+        sandbox,
+        stub_dir,
+        "--yes",
+        extra_env={
+            "REMOTE_URL": "https://github.com/daveonche/dev-orchestrator.git"
+        },
+    )
+    assert result.returncode == 0, result.stderr
+    assert (
+        "migrated legacy remote URL"
+        " https://github.com/daveonche/dev-orchestrator.git to"
+        " https://github.com/daveonche/orcha.git"
+    ) in result.stdout
+
+    lines = log.read_text().splitlines()
+    # the existing remote was rewritten, never re-added
+    first_remote = lines.index("remote")
+    second_remote = lines.index("remote", first_remote + 1)
+    assert lines[second_remote:second_remote + 4] == [
+        "remote",
+        "set-url",
+        "ai-assistant",
+        "https://github.com/daveonche/orcha.git",
     ]
     assert "add" not in lines
     # the update proceeded past the remote check to the refresh commit
@@ -411,7 +447,7 @@ def test_update_preserves_foreign_remote_url(sandbox, git_stub):
         " https://example.com/fork.git"
     ) in result.stderr
     assert (
-        "expected https://github.com/daveonche/dev-orchestrator.git"
+        "expected https://github.com/daveonche/orcha.git"
     ) in result.stderr
 
     lines = log.read_text().splitlines()
@@ -433,7 +469,7 @@ def test_update_keeps_canonical_remote_url(sandbox, git_stub):
         stub_dir,
         "--yes",
         extra_env={
-            "REMOTE_URL": "https://github.com/daveonche/dev-orchestrator.git"
+            "REMOTE_URL": "https://github.com/daveonche/orcha.git"
         },
     )
     assert result.returncode == 0, result.stderr
@@ -661,7 +697,7 @@ def consumer_repo(tmp_path: Path, release_repo: Path, monkeypatch) -> Path:
     git_config = tmp_path / "gitconfig"
     git_config.write_text(
         f'[url "{release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     return repo
@@ -748,7 +784,7 @@ def legacy_remote_consumer_repo(
     git_config = tmp_path / "gitconfig-legacy-remote"
     git_config.write_text(
         f'[url "{release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     return repo
@@ -772,7 +808,62 @@ def test_update_migrates_legacy_remote_url_offline(legacy_remote_consumer_repo):
         "--get",
         "remote.ai-assistant.url",
     ).stdout.strip()
-    assert url == "https://github.com/daveonche/dev-orchestrator.git"
+    assert url == "https://github.com/daveonche/orcha.git"
+
+
+@pytest.fixture
+def previous_rename_remote_consumer_repo(
+    tmp_path: Path, release_repo: Path, monkeypatch
+) -> Path:
+    """Consumer project whose ai-assistant remote points at the previous
+    rename URL (dev-orchestrator.git); insteadOf keeps the fetch offline."""
+    repo = tmp_path / "previous-rename-remote-project"
+    repo.mkdir()
+    _git(repo, "init")
+    _git(repo, "config", "user.email", "test@example.com")
+    _git(repo, "config", "user.name", "Test User")
+    (repo / ".agent").mkdir()
+    (repo / ".agent" / "custom.txt").write_text("keep\n")
+    _git(repo, "add", ".agent")
+    _git(repo, "commit", "-m", "base")
+    _git(
+        repo,
+        "remote",
+        "add",
+        "ai-assistant",
+        "https://github.com/daveonche/dev-orchestrator.git",
+    )
+    git_config = tmp_path / "gitconfig-previous-rename-remote"
+    git_config.write_text(
+        f'[url "{release_repo}"]\n'
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
+    )
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
+    return repo
+
+
+def test_update_migrates_previous_rename_remote_url_offline(
+    previous_rename_remote_consumer_repo,
+):
+    """Real git, fully offline: the previous rename remote URL is
+    rewritten to the canonical URL and the refresh completes against
+    the local release.
+
+    The stored URL is asserted through git config (raw value) because
+    `git remote get-url` expands insteadOf rewrites.
+    """
+    result = run_installer(previous_rename_remote_consumer_repo, None, "--yes")
+    assert result.returncode == 0, result.stderr
+    assert "migrated legacy remote URL" in result.stdout
+    assert "recorded the refresh as commit" in result.stdout
+
+    url = _git(
+        previous_rename_remote_consumer_repo,
+        "config",
+        "--get",
+        "remote.ai-assistant.url",
+    ).stdout.strip()
+    assert url == "https://github.com/daveonche/orcha.git"
 
 
 @pytest.fixture
@@ -794,7 +885,7 @@ def unborn_consumer_repo(tmp_path: Path, release_repo: Path, monkeypatch) -> Pat
     git_config = tmp_path / "gitconfig-unborn"
     git_config.write_text(
         f'[url "{release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     return repo
@@ -875,7 +966,7 @@ def legacy_consumer_repo(
     git_config = tmp_path / "gitconfig-legacy"
     git_config.write_text(
         f'[url "{legacy_release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     return repo
@@ -967,7 +1058,7 @@ def renamed_consumer_repo(
     git_config = tmp_path / "gitconfig-renamed"
     git_config.write_text(
         f'[url "{renamed_release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     return repo
@@ -1178,7 +1269,7 @@ def test_install_stages_legacy_removals_for_the_user_commit(
     git_config = tmp_path / "gitconfig-legacy-install"
     git_config.write_text(
         f'[url "{release_repo}"]\n'
-        "\tinsteadOf = https://github.com/daveonche/dev-orchestrator.git\n"
+        "\tinsteadOf = https://github.com/daveonche/orcha.git\n"
     )
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(git_config))
     base = _git(repo, "rev-parse", "HEAD").stdout.strip()
