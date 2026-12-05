@@ -102,6 +102,15 @@ condensing the file to repo-specific rules, easily-got-wrong details, and
 exact syntax; omitting general guidance is expected, since the AI supplies
 it from built-in knowledge.
 
+Test suite audit: when the scope includes the repository's test directory
+(including any whole repository review), audit the test files against the
+three part testability boundary (test what executes, test what other tools
+parse or enforce, and leave human only narrative docs under `docs/` for
+manual verification). Flag unneeded or brittle tests (such as heading or
+prose wording assertions on documentation files) as numbered removal or
+simplification improvements, while keeping behavioral tests and machine
+checked contract tests intact.
+
 ### [STEP 3A] Security Pass
 
 Run this pass when the scope touches authentication, input handling, file
