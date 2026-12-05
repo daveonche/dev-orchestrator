@@ -1,8 +1,8 @@
-# Dev Orchestrator Agent Context
+# Orcha (Orchestrator Agent) Context
 
-Agent context for this repository: the Agent Workflow & Context Orchestrator.
-Aider runs in docker here, and the `.agent/` folder is installed into consumer
-projects for orchestration.
+Agent context for this repository: Orcha, an agent workflow and context
+orchestrator. Aider runs in docker here, and the `.agent/`
+folder is installed into consumer projects for orchestration.
 
 ## Build and test commands
 

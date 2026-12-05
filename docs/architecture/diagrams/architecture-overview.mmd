@@ -1,6 +1,6 @@
 flowchart TD
     User([Developer]) -->|runs| SH["agent.sh<br>(Host Entry Layer)"]
-    SH -->|delegates| PY[".agent/ai_assistant.py<br>(Launcher Layer)"]
+    SH -->|delegates| PY[".agent/launcher.py<br>(Launcher Layer)"]
     PY -->|docker build| DF[".agent/Dockerfile.aider"]
     DF --> IMG[("paulgauthier/aider-full:latest")]
     PY -->|docker run + bind mount| CT["Docker Container<br>(Aider Runtime)"]

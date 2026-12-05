@@ -3,7 +3,7 @@
 Last updated: 2026-12-05
 
 - Task: Execute the rename plan docs/plans/rename-to-orcha.md step by step.
-- Last completed: Step 4 (tests/test_s6_3_step4.py): rename guard extended with the dev-orchestrator ban, ALLOWED_MATCHES allowlisting the LEGACY_REPO_URLS array lines and both S2.1 Step 3 migration pins, dead S7.2 exclusion removed.
-- Next: Step 5 (AGENTS.md, .agent/AGENTS.md, docs/requirements/core_requirements.md, docs/vision/project_vision.md, docs/tech_stack.md, docs/architecture/architecture.md, docs/architecture/diagrams/architecture-overview.mmd): agent context and living documentation renamed to Orcha.
+- Last completed: Step 5 (agent context and living docs: AGENTS.md, .agent/AGENTS.md, core_requirements.md, project_vision.md, tech_stack.md, architecture.md, architecture-overview.mmd): renamed to Orcha; diagram label ai_assistant.py renamed to launcher.py.
+- Next: Step 6 (full verification gate): run the whole suite and the stray-reference grep over live files, fix any non-allowlisted match, then commit and push all rename changes.
 
 

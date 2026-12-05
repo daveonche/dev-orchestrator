@@ -1,4 +1,4 @@
-# Core Requirements for AIAssistant
+# Core Requirements for Orcha (Orchestrator Agent)
 
 ## Functional Requirements
 
