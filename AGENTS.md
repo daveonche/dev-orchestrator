@@ -6,24 +6,35 @@ folder is installed into consumer projects for orchestration.
 
 ## Build and test commands
 
-- Run tests: `bash -o pipefail -c "python3 -m pytest --exitfirst 2>&1 | tail -n 50"`
+- Run tests: `mkdir -p .log && bash -o pipefail -c "python3 -m pytest --exitfirst 2>&1 | tail -n 50" > .log/pytest.log 2>&1 && { echo OK; tail -n 1 .log/pytest.log; } || { echo FAILED; tail -n 20 .log/pytest.log; }`
 
 Each element of the command is mandatory:
 
+- `mkdir -p .log &&` — creates the gitignored log directory first so the
+  redirect cannot fail on a missing directory.
 - `bash -o pipefail -c` — the login shell may be dash; this wrapper guarantees
   bash, and pipefail preserves the test suite's exit code through the tail so
-  CI and command runners see the real result.
+  the OK conditional sees the real result.
 - `--exitfirst` — pytest's own stop-early option (`python3 -m pytest --help`:
   "Exit instantly on first error or failed test"); halts at the first failing
   test instead of dumping every failure of a large suite.
 - `2>&1` — merges stderr (dependency-manager noise prints there) into the same
   stream.
-- `| tail -n 50` — bounds the output while always retaining the tail, where
-  the result block prints (pytest's summary line or the failure summary).
+- `| tail -n 50` — bounds what the log holds while always retaining the tail,
+  where the result block prints (pytest's summary line or the failure summary).
+- `> .log/pytest.log 2>&1` — forwards the bounded output into the gitignored
+  log so the chat channel never receives the suite's progress lines.
+- `&& { echo OK; tail -n 1 .log/pytest.log; }` — OK prints only when every
+  test passed; the log's last line is pytest's summary, so it prints as the
+  evidence line for records.
+- `|| { echo FAILED; tail -n 20 .log/pytest.log; }` — on any failure, prints
+  FAILED plus the failure block tail from the log.
 
 ## Testing instructions
 
-- Run the test command and fix failures before finishing a change.
+- Run the test command and fix failures before finishing a change. It prints
+  OK plus pytest's summary line when all tests pass, and FAILED plus the
+  failure tail when they do not; the full output stays in `.log/pytest.log`.
 
 ## Release commands
 
