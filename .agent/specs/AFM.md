@@ -136,3 +136,30 @@ repo itself runs aider in docker and uses no wrapper.
    wrapper is baked into the `.agent/` install and stays fixed; the runner
    invocation and first-failure flag inside it are supplied per rule 3:
    `bash -o pipefail -c "docker compose -f compose.yml -f compose.dev.yml exec -T app <runner invocation> --<first-failure flag> 2>&1 | tail -n 50"`.
+
+2. All four elements are mandatory, and the generated repo-root `AGENTS.md`
+   must carry each one-line reason:
+   - `bash -o pipefail -c` — the command runner may be dash; the wrapper
+     guarantees bash, and pipefail preserves the test suite's exit code
+     through the tail so CI and command runners see the real result.
+   - first-failure flag — the runner's own stop-early option
+     (PHPUnit: `--stop-on-failure`); halts at the first failing test
+     instead of dumping every failure of a large suite. Never guess the
+     flag: take it from the runner's documentation or installed source.
+   - `2>&1` — merges stderr (dependency-manager noise prints there) into
+     the same stream.
+   - `| tail -n 50` — bounds the output while always retaining the tail,
+     where the result block prints (e.g. PHPUnit's "OK (N tests, M
+     assertions)" or the failure summary).
+
+3. Grounding before writing: quote the test command currently documented in
+   the target repo-root `AGENTS.md` and translate the format onto that
+   exact runner and invocation context. Never emit the format over an
+   assumed runner, and never transplant a worked example from another
+   repository: the only runner named in the generated command is the one
+   the target repository's own documentation quotes.
+
+4. Boundary: full-output capture variants (duration capture redirecting
+   into `.log/`) stay on the plain runner invocation — first-failure
+   bounding and full-log capture serve different purposes; do not merge
+   them.

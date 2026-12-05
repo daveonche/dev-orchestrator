@@ -1,6 +1,7 @@
+# Dev Orchestrator Agent Context
 
-Agent context for this repository: the Agent Workflow & Context Orchestrator —
-aider runs in docker here, and the `.agent/` folder is installed into consumer
+Agent context for this repository: the Agent Workflow & Context Orchestrator.
+Aider runs in docker here, and the `.agent/` folder is installed into consumer
 projects for orchestration.
 
 ## Build and test commands
@@ -43,3 +44,25 @@ reference's patch segment. The script enforces its prerequisites itself
 (branch main, clean tree, in sync with origin/main, tag unused) and dies with
 an `error:` line into the log when they fail — report the failure tail, never
 retry blindly. OK means the bump was committed, tagged, and pushed to origin.
+
+## Repository-specific workflow rules
+
+These rules apply only to this repository (consumer projects use their own
+root `AGENTS.md`):
+
+- **Per-step push policy:** Chain `git --no-pager push origin main` onto each
+  step-boundary commit in this repository (`Commit Discipline` in
+  `.agent/AGENTS.md`). An `origin/main` decoration on HEAD during the
+  pre-commit guard is expected once per-step pushes are active.
+- **State pointer test:** `tests/test_workflow_state_pointer.py` mechanically
+  enforces the `docs/workflow_state.md` rules in this repository.
+- **Authoring `.agent/` packs:** Before editing files inside `.agent/`, load
+  the matching authoring reference with `/read-only`:
+  - Creating or improving an agent skill (drafting, evals, benchmarking,
+    description optimization): `.agent/specs/skill-creator/SKILL.md`
+  - Creating or editing anything under `.agent/specs/` (`SKILL.md`,
+    `SKILL.meta.md`, `rules/`, pack `references/`):
+    `.agent/specs/references/spec-pack-standard.md`
+  - Creating or editing anything under `.agent/workflows/` (`SKILL.md`,
+    `SKILL.meta.md`, `references/`):
+    `.agent/specs/references/workflow-pack-standard.md`
