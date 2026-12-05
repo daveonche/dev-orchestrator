@@ -4,7 +4,7 @@
 
 - Tested With:
   - Aider
-  - LLM: Claude Haiku 5.5
+  - LLM: GLM 5.3 Flash
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -62,8 +62,8 @@
 
 ## Version
 
-- Current Version: 1.11.0
-- Last Updated: 2026-12-04
+- Current Version: 1.11.1
+- Last Updated: 2026-12-05
 - Stability: Experimental
 
 ## Purpose

@@ -8,7 +8,7 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 - Tested With:
   - Aider
-  - LLM: Gemini 4 Neon
+  - LLM: GLM 5.3 Flash
 - Potential Compatible Assistants:
   - Other Claude models
   - GitHub Copilot (with modifications)
@@ -82,7 +82,7 @@ Provides a staged workflow for reviewing a project repository (or a narrower pat
 
 ## Version
 
-- Current Version: 1.3.0
+- Current Version: 1.3.1
 - Last Updated: 2026-12-05
 - Stability: Experimental
 
