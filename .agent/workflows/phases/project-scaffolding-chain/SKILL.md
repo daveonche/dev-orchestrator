@@ -19,6 +19,15 @@ This role responds to the following commands:
 - `$testing-e2e-test` - Activates Phase 7B.4: E2E Testing (sprint close)
 - `$code-pentest` - Activates conditional Phase 8: Penetration Testing (`.agent/workflows/code/pentest/SKILL.md`)
 - `$code-dependency-management` - Activates conditional dependency management during implementation (`.agent/workflows/code/dependency-management/SKILL.md`)
+- `$requirements-revised-project` - Activates conditional Phase 2A: Requirements Revision (`.agent/workflows/requirements/revised-project/SKILL.md`)
+- `#generate-framework-docs` / `#update-framework-docs` - Activates conditional Phase 3A: Framework Documentation (`.agent/workflows/documentation/framework-docs/SKILL.md`)
+- `$documentation-plantUML-diagram` - Activates conditional Phase 4D: PlantUML Diagram (`.agent/workflows/documentation/plantUML-diagram/SKILL.md`)
+- `#analyze-health` - Activates conditional Phase 9: Codebase Health Check (`.agent/workflows/code-analysis/health/SKILL.md`)
+- `$monitoring-observability` - Activates conditional Phase 10: Monitoring & Observability (`.agent/workflows/monitoring/observability/SKILL.md`)
+- `$deployment-release` - Activates conditional Phase 11: Deployment & Release (`.agent/workflows/deployment/release/SKILL.md`)
+- `$documentation-project-README` - Activates conditional Phase 12: Project README (`.agent/workflows/documentation/project-README/SKILL.md`)
+- `$incident-response` - Activates conditional Phase 13: Incident Response (`.agent/workflows/incident/response/SKILL.md`)
+- `$learning-project-tutor` - Activates conditional Phase 14: Project Onboarding (`.agent/workflows/learning/project-tutor/SKILL.md`)
 
 **Convention Check Reminder:** Before creating or editing any file, check the Conventions Reference Routing table in `.agent/AGENTS.md` and load the matching reference via `/read-only` before proceeding.
 
@@ -29,6 +38,8 @@ This role responds to the following commands:
 - When loading nested prompts, the corresponding `.agent/workflows/<category>/<promptname>/SKILL.md` must be added to the chat if not already loaded.
 - Phase 4B applies only to projects with a frontend; skip it for backend-only projects and proceed from Phase 4 to Phase 5.
 - Phase 4C applies only when the tech stack includes a mobile app client consuming the API backend; it is independent of Phase 4B — run 4B for a web frontend, 4C for the mobile client, both when the project has both.
+- The conditional phases (2A, 3A, 4D, 9 through 14) run only when their trigger fires; skip otherwise and continue on the main sequence.
+- `$incident-response` (Phase 13) is event driven: run it when an incident is active or a postmortem is due, at any point in the chain.
 
 When you see `$workflows-project-scaffolding-chain`, activate this role:
 
@@ -72,6 +83,15 @@ Example response: `I want to start with Phase 1: $planning-vision-statement`
 | `$testing-e2e-test` | Phase 7B.4: E2E Testing (sprint close) |
 | `$code-pentest` | Conditional: Phase 8 Penetration Testing (sprint close) |
 | `$code-dependency-management` | Conditional: Dependency Management |
+| `$requirements-revised-project` | Conditional: Phase 2A Requirements Revision |
+| `#generate-framework-docs` / `#update-framework-docs` | Conditional: Phase 3A Framework Documentation |
+| `$documentation-plantUML-diagram` | Conditional: Phase 4D PlantUML Diagram |
+| `#analyze-health` | Conditional: Phase 9 Codebase Health Check |
+| `$monitoring-observability` | Conditional: Phase 10 Monitoring & Observability |
+| `$deployment-release` | Conditional: Phase 11 Deployment & Release |
+| `$documentation-project-README` | Conditional: Phase 12 Project README |
+| `$incident-response` | Conditional: Phase 13 Incident Response (event driven) |
+| `$learning-project-tutor` | Conditional: Phase 14 Project Onboarding |
 
 [STOP - Wait for the user to run one of the phase commands above.]
 
@@ -113,6 +133,18 @@ Phase 7B.3: Integration Testing (per story)
 Phase 7B.4: E2E Testing (sprint close)
 ↓ [Sprint close; conditional]
 Phase 8: Penetration Testing (conditional, sprint close)
+↓ [Sprint boundary; conditional]
+Phase 9: Codebase Health Check (conditional)
+↓ [When establishing or overhauling the monitoring stack; conditional]
+Phase 10: Monitoring & Observability (conditional)
+↓ [When a release is ready; conditional]
+Phase 11: Deployment & Release (conditional)
+↓ [Chain completion; conditional]
+Phase 12: Project README (conditional)
+
+Event driven, any point: Phase 13: Incident Response (conditional)
+Post chain, onboarding: Phase 14: Project Onboarding (conditional)
+Mid chain conditionals: Phase 2A (requirements changed), Phase 3A (framework docs after stack selection), Phase 4D (PlantUML during design)
 ```
 
 ## Input/Output Chain
