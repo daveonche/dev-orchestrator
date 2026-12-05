@@ -3,19 +3,19 @@
 Repo-state suite: runs the story's project-wide searches itself and
 asserts zero matches over tracked files. Documentation (README.md and
 docs/) is excluded — those references are S6.5's single documentation
-pass — and this suite and tests/test_s7_2_step1.py are excluded because
-the keywords are the check's mechanism, not old-name references (the
-S7.2 suite's PREVIOUS constant is the mechanism of its own
-docs/tech_stack.md check).
+pass — and this suite is excluded because the keywords are the check's
+mechanism, not old-name references.
 
 Covered here:
 - no tracked code or test file references the old repository URL
   (github.com/daveonche/ai_assistant);
 - no tracked code or test file references the old module path
-  (ai_assistant).
+  (ai_assistant);
+- no tracked code or test file references the previous repository slug
+  (dev-orchestrator).
 
-Exception: the legacy-URL migration intentionally matches the old URL
-to rewrite it — the installer's LEGACY_REPO_URL constant and the S2.1
+Exception: the legacy-URL migration intentionally matches both old URLs
+to rewrite them — the installer's LEGACY_REPO_URLS array and the S2.1
 Step 3 regression tests pinning that migration. Those exact lines are
 allowlisted (ALLOWED_MATCHES); any other match still fails.
 """
@@ -29,6 +29,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 OLD_REPO_URL_KEYWORD = "github.com/daveonche/ai_assistant"
 OLD_MODULE_PATH_KEYWORD = "ai_assistant"
+OLD_REPO_SLUG_KEYWORD = "dev-orchestrator"
 
 SELF = "tests/test_s6_3_step4.py"
 
@@ -37,17 +38,28 @@ EXCLUDED_PATHS = (
     ":(exclude)docs",
     ":(exclude)README.md",
     f":(exclude){SELF}",
-    ":(exclude)tests/test_s7_2_step1.py",
 )
 
-# Intentional old-URL references: the legacy-URL migration matches the
-# pre-rename URL exactly to rewrite it (scripts/install.sh
-# LEGACY_REPO_URL), and the S2.1 Step 3 regression tests pin that
-# migration. Each entry is (path prefix, line substring); a grep match
-# is exempt only when both match, so a stale reference in any other
-# file — or any other line — still fails.
+# Intentional old-name references: the legacy-URL migration matches both
+# pre-rename URLs exactly to rewrite them (scripts/install.sh
+# LEGACY_REPO_URLS), and the S2.1 Step 3 regression tests pin that
+# migration for both URLs. Each entry is (path prefix, line substring);
+# a grep match is exempt only when both match, so a stale reference in
+# any other file — or any other line — still fails.
 ALLOWED_MATCHES = (
-    ("scripts/install.sh:", "readonly LEGACY_REPO_URL="),
+    # scripts/install.sh: the LEGACY_REPO_URLS array and its comment.
+    (
+        "scripts/install.sh:",
+        "# renames: ai_assistant.git (original name)",
+    ),
+    (
+        "scripts/install.sh:",
+        '"https://github.com/daveonche/ai_assistant.git"',
+    ),
+    (
+        "scripts/install.sh:",
+        '"https://github.com/daveonche/dev-orchestrator.git"',
+    ),
     (
         "tests/test_s2_1_step3.py:",
         '"REMOTE_URL": "https://github.com/daveonche/ai_assistant.git"',
@@ -59,6 +71,28 @@ ALLOWED_MATCHES = (
     (
         "tests/test_s2_1_step3.py:",
         '"https://github.com/daveonche/ai_assistant.git",',
+    ),
+    # The same pins for the previous rename URL (dev-orchestrator.git):
+    # stubbed-remote case, real-git fixture, assertions, docstrings.
+    (
+        "tests/test_s2_1_step3.py:",
+        '"REMOTE_URL": "https://github.com/daveonche/dev-orchestrator.git"',
+    ),
+    (
+        "tests/test_s2_1_step3.py:",
+        '" https://github.com/daveonche/dev-orchestrator.git to"',
+    ),
+    (
+        "tests/test_s2_1_step3.py:",
+        '"https://github.com/daveonche/dev-orchestrator.git",',
+    ),
+    (
+        "tests/test_s2_1_step3.py:",
+        "(dev-orchestrator.git) is migrated to the canonical URL too.",
+    ),
+    (
+        "tests/test_s2_1_step3.py:",
+        "rename URL (dev-orchestrator.git); insteadOf keeps the fetch",
     ),
 )
 
@@ -124,5 +158,19 @@ def test_no_tracked_code_or_test_file_references_the_old_module_path():
     matches = _tracked_matches(OLD_MODULE_PATH_KEYWORD)
     assert not matches, (
         "old module path still referenced by tracked files:\n"
+        + "\n".join(matches)
+    )
+
+
+def test_no_tracked_code_or_test_file_references_the_old_repository_slug():
+    """No tracked code or test file references the old repository slug.
+
+    Extends the Step 4 guard with the previous repository name: the
+    rename plan forbids dev-orchestrator across tracked non-doc files,
+    with the intentional legacy-URL migration lines allowlisted above.
+    """
+    matches = _tracked_matches(OLD_REPO_SLUG_KEYWORD)
+    assert not matches, (
+        "old repository slug still referenced by tracked files:\n"
         + "\n".join(matches)
     )
