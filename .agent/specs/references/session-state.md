@@ -32,8 +32,10 @@ completion, or when porting the state pointer test to a consumer project.
    start command (for example, `- Command: $workflows-post-scaffolding-chain`)
    and its minimal reload list. Take the next workflow only from a stated
    source: the completed workflow's `SKILL.md`, the chain's stage order, or the
-   user's explicit choice. If none names a successor, ask the user; clear the
-   section only when the user explicitly decides there is none.
+   user's explicit choice. If none names a successor, point `Next` at the
+   incident response skill: `- Next: $incident-response when an incident is
+   active or a postmortem is due (no queued step)`. Never leave `Next` empty,
+   never write `none`, and never ask the user to type a next step.
 6. Never record secrets or API keys in the state file, and update the
    `Last updated` date on every write.
 7. Keep `- Last completed:` as a single line summarizing only the most recent
@@ -61,6 +63,8 @@ completion, or when porting the state pointer test to a consumer project.
       `- summaries only:`;
     - at most one `- Reload to resume:` line, and at least one whenever a
       `- Command:` line is present;
+    - exactly one `- Next:` line while a step is recorded, never empty and
+      never `none` (the incident response fallback);
     - every check passes vacuously while the state file does not exist.
 11. Adding the generated test requires explicit user approval. Before asking
     for `/code proceed`, announce a mapping of each constraint in rule 10 to

@@ -2,8 +2,10 @@
 
 Enforces the Session State Persistence rules from .agent/AGENTS.md: the
 state file stays short, the "Last completed" line stays a one-line
-summary of only the most recent step, and the file never describes the
-context window. Per-step details live in git commit messages and the
+summary of only the most recent step, the "Next" line always names a
+runnable action (the incident response skill when nothing is queued),
+and the file never describes the context window. Per-step details live
+in git commit messages and the
 test files; a resuming session only needs the prescriptive
 "Reload to resume" list, which cannot go stale the way a snapshot of
 loaded files does after drops or /clear.
@@ -51,6 +53,30 @@ def test_last_completed_line_stays_a_one_line_summary():
         f"'- Last completed:' is {len(line)} characters "
         f"(max {MAX_LAST_COMPLETED_CHARS}); it must summarize only the most "
         "recent step — never accumulate per-step history"
+    )
+
+
+def test_next_line_always_names_an_action():
+    """A recorded step always leaves a runnable Next pointer.
+
+    The Next fallback convention: when no step is queued, Next points at
+    the incident response skill instead of sitting empty or reading
+    "none", so a resuming session never has to ask what to do next.
+    """
+    lines = _state_lines()
+    if lines is None:
+        return  # nothing to guard while the state file does not exist
+    if not any(l.startswith("- Last completed:") for l in lines):
+        return  # Active Workflow section cleared after workflow completion
+    next_lines = [l for l in lines if l.startswith("- Next:")]
+    assert len(next_lines) == 1, (
+        "exactly one '- Next:' line is required while a step is recorded"
+    )
+    content = next_lines[0][len("- Next:"):].strip()
+    assert content and content.lower() != "none", (
+        "'- Next:' must name a runnable action; when no step is queued, "
+        "point it at the incident response skill ($incident-response) "
+        "instead of 'none'"
     )
 
 

@@ -155,6 +155,11 @@ Always-on pointer rules:
    only when changed) so the step-boundary commit stages it with the step's
    files. If verification fails before commit, correct the premature
    `- Last completed:` line in the fixing round.
+4. **Next fallback (hard rule):** When a step completes and no stated source
+   names the next step, point `Next` at the incident response skill:
+   `- Next: $incident-response when an incident is active or a postmortem is
+   due (no queued step)`. Never leave `Next` empty, never write `none`, and
+   never ask the user to type a next step.
 
 ## Durable Step Records (hard rule)
 
